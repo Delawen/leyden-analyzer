@@ -4,7 +4,13 @@ import tooling.leyden.aotcache.*;
 import tooling.leyden.commands.CommonParameters;
 import tooling.leyden.commands.LoadFileCommand;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class ProductionLogParser extends LogParser {
+
+    private final Pattern regexpNMethodLoaded =
+            Pattern.compile("(?<id>\\d+) \\(A(?<preload>P)?(?<level>\\d)\\) '(?<method>(.)*)': Loaded nmethod from AOT Code Cache");
 
     public ProductionLogParser(LoadFileCommand loadFile, String playground) {
         super(loadFile, playground);
@@ -19,11 +25,39 @@ public class ProductionLogParser extends LogParser {
         if (containsTags(line.tags(), "class", "load")) {
             processClassLoad(line);
         } else if (containsTags(line.tags(), "aot", "codecache")) {
-            processCodeCache(line);
+            if (containsTags(line.tags(), "nmethod")) {
+                processNmethodLoaded(line);
+            } else {
+                processCodeCache(line);
+            }
         } else if (line.level().equals("warning")) {
             processWarning(line.trimmedMessage());
         } else if (line.level().equals("error")) {
             processError(line.trimmedMessage());
+        }
+    }
+
+    private void processNmethodLoaded(Line line) {
+        // [info][aot,codecache,nmethod] 213 (A2) 'java.lang.Math.floorMod(II)I': Loaded nmethod from AOT Code Cache
+        Matcher m = regexpNMethodLoaded.matcher(line.trimmedMessage());
+        if (m.matches()) {
+            String level = m.group("level");
+            String key = m.group("method");
+            Boolean preload = m.group("preload") != null;
+
+            CommonParameters params = new CommonParameters();
+            params.setTypes(new String[] {"NMethod"});
+            key = key.replace("(", "\\(");
+            key = key.replace("[", "\\[");
+            key = key.replace(")", "\\)");
+            var identifier = "\\(" + level + "\\) \\[\\d+\\] " + key;
+            params.setNameLike(identifier);
+            Information.getMyself().getElements(params).map(NMethodObject.class::cast).forEach(nMethod -> {
+                nMethod.setPreloaded(preload);
+                nMethod.setMethodLoaded(true);
+                nMethod.setLoaded(Element.WhichRun.Training);
+                Information.getMyself().updateElement(nMethod);
+            });
         }
     }
 

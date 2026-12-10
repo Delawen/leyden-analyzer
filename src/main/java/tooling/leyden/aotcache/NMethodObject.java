@@ -10,8 +10,6 @@ import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
 import tooling.leyden.commands.CommonParameters;
 
-import java.util.*;
-
 /**
  * This class represents a native compiled method inside the AOT Cache.
  */
@@ -26,6 +24,9 @@ public class NMethodObject extends CodeObject {
 
     @ManyToOne(fetch = FetchType.LAZY)
     private CodeObject adapter;
+
+    private boolean methodLoaded = false;
+    private boolean preloaded = false;
 
     public NMethodObject() {
     }
@@ -169,6 +170,22 @@ public class NMethodObject extends CodeObject {
         Information.getMyself().updateElement(this);
     }
 
+    public boolean isMethodLoaded() {
+        return methodLoaded;
+    }
+
+    public void setMethodLoaded(boolean loaded) {
+        this.methodLoaded = loaded;
+    }
+
+    public boolean isPreloaded() {
+        return preloaded;
+    }
+
+    public void setPreloaded(boolean preloaded) {
+        this.preloaded = preloaded;
+    }
+
     @Override
     public AttributedString getDescription(String leftPadding, Boolean verbose, Boolean tips) {
         AttributedStringBuilder sb = new AttributedStringBuilder();
@@ -180,6 +197,16 @@ public class NMethodObject extends CodeObject {
             sb.append(method.getKey());
             sb.style(AttributedStyle.DEFAULT);
             sb.append(".");
+        }
+
+
+        if (this.isMethodLoaded()) {
+            sb.append(AttributedString.NEWLINE);
+            sb.append(leftPadding).append("It was ");
+            if (this.isPreloaded()) {
+                sb.append("pre");
+            }
+            sb.append("loaded from the AOT Cache into memory during a training run.");
         }
 
         sb.append(AttributedString.NEWLINE);

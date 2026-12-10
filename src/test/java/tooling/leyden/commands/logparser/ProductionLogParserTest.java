@@ -6,16 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.BufferedReader;
+import java.io.StringReader;
 import java.util.Arrays;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.junit.QuarkusTest;
-import tooling.leyden.aotcache.Element;
-import tooling.leyden.aotcache.ElementFactory;
-import tooling.leyden.aotcache.Information;
-import tooling.leyden.aotcache.WarningType;
+import tooling.leyden.aotcache.*;
 import tooling.leyden.commands.CommonParameters;
 import tooling.leyden.commands.DefaultTest;
 import tooling.leyden.commands.LoadFileCommand;
@@ -24,12 +23,14 @@ import tooling.leyden.commands.LoadFileCommand;
 class ProductionLogParserTest extends DefaultTest {
 
     static ProductionLogParser parser;
+    static AOTMapParser aotParser;
 
     @BeforeAll
     static void init() {
         final var loadFile = new LoadFileCommand();
         loadFile.setParent(getDefaultCommand());
         parser = new ProductionLogParser(loadFile);
+        aotParser = new AOTMapParser(loadFile);
     }
 
     @Test
@@ -174,7 +175,89 @@ class ProductionLogParserTest extends DefaultTest {
         assertEquals(Element.WhichRun.Both, e.wasLoaded());
         e.setLoaded(Element.WhichRun.Production);
         assertEquals(Element.WhichRun.Both, e.wasLoaded());
-
     }
+    @Test
+    void nmethodLoaded() {
+        String aot = """
+                0x0000000800143000: @@ Class             576 java.lang.Math
+                0x00000008003eb108: @@ MethodTrainingData 144 int java.lang.Math.floorMod(int, int)
+                0x00000008003eb198: @@ Method            104 int java.lang.Math.floorMod(int, int)
+                0x00000008003eb200: @@ MethodData        264 int java.lang.Math.floorMod(int, int)
+                0x00000008003eb308: @@ CompileTrainingData 88 3 int java.lang.Math.floorMod(int, int)
+                0x0000000800a89150: @@ ConstMethod       128 int java.lang.Math.floorMod(int, int)
+                0x00007ff883ff82f0: @@ Nmethod           948 level=2 id=523 java.lang.Math.floorMod(II)I
+                
+                0x000000080011f800: @@ Class             576 java.lang.Object
+                0x0000000800401c18: @@ MethodTrainingData 144 void java.lang.Object.<init>()
+                0x000000080044c870: @@ MethodData        192 void java.lang.Object.<init>()
+                0x000000080044c930: @@ Method            104 void java.lang.Object.<init>()
+                0x000000080044c998: @@ CompileTrainingData 88 4 void java.lang.Object.<init>()
+                0x000000080044ca28: @@ CompileTrainingData 88 3 void java.lang.Object.<init>()
+                0x0000000800a97d70: @@ ConstMethod       88 void java.lang.Object.<init>()
+                0x00007ff883ff9610: @@ Nmethod           724 level=2 id=419 java.lang.Object.<init>()V
+                0x00007ff883ff3550: @@ Nmethod           724 level=4 id=935 java.lang.Object.<init>()V
+                
+                0x000000080024b000: @@ Class             608 java.lang.module.ModuleDescriptor
+                0x0000000800127c00: @@ Class             736 java.lang.String
+                0x000000080024b5c8: @@ Method            104 java.lang.String java.lang.module.ModuleDescriptor.name()
+                0x0000000800431758: @@ MethodTrainingData 144 java.lang.String java.lang.module.ModuleDescriptor.name()
+                0x00000008004317e8: @@ CompileTrainingData 88 1 java.lang.String java.lang.module.ModuleDescriptor.name()
+                0x0000000800870508: @@ ConstMethod       80 java.lang.String java.lang.module.ModuleDescriptor.name()
+                0x00007ff883ff8da0: @@ Nmethod           684 level=1 id=466 java.lang.module.ModuleDescriptor.name()Ljava/lang/String;
+                
+                0x000000080035c400: @@ Class             576 com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking
+                0x0000000800424b48: @@ CompileTrainingData 88 3 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x0000000800424bd8: @@ MethodTrainingData 144 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x0000000800424cf8: @@ CompileTrainingData 88 4 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x000000080044ab00: @@ MethodData        520 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x000000080044ad08: @@ Method            104 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x0000000800a97168: @@ ConstMethod       216 boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)
+                0x00007ff883ff8e30: @@ Nmethod           6640 level=3 id=459 com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack([BIII)Z
+                0x00007ff883ff2dd0: @@ Nmethod           4944 level=4 id=975 com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack([BIII)Z
+                """;
+        String log = """
+[info][aot,codecache,nmethod] 213 (A2) 'java.lang.Math.floorMod(II)I' AOT nmethod id: 0x0008562a: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 213 (A2) 'java.lang.Math.floorMod(II)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 225 (A1) 'java.lang.module.ModuleDescriptor.name()Ljava/lang/String;' AOT nmethod id: 0x0004904c: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 225 (A1) 'java.lang.module.ModuleDescriptor.name()Ljava/lang/String;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 170 (AP4) 'java.lang.Object.<init>()V' AOT nmethod id: 0x0007c1da: preloading from AOT Code Cache
+[info][aot,codecache,nmethod] 170 (AP4) 'java.lang.Object.<init>()V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 614 (A4) 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack([BIII)Z' AOT nmethod id: 0x000897c4: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 614 (A4) 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack([BIII)Z': Loaded nmethod from AOT Code Cache
+                """;
 
+        aotParser.updatePlayground();
+        BufferedReader reader = new BufferedReader(new StringReader(aot));
+        reader.lines().forEach(aotParser::accept);
+        aotParser.postProcessing();
+        parser.updatePlayground();
+        BufferedReader readerLog = new BufferedReader(new StringReader(log));
+        readerLog.lines().forEach(parser::accept);
+        parser.postProcessing();
+
+        CommonParameters params = new CommonParameters();
+        params.setTypes(new String[]{"Method"});
+        assertEquals(4, Information.getMyself().getElements(params).count());
+        params.setTypes(new String[]{"NMethod"});
+        assertEquals(6, Information.getMyself().getElements(params).count());
+        var nmethods = Information.getMyself().getElements(params).toList();
+        assertEquals(4, nmethods.stream()
+                .map(NMethodObject.class::cast)
+                .filter(e -> e.isMethodLoaded()).count());
+        assertEquals(1, nmethods.stream()
+                .map(NMethodObject.class::cast)
+                .filter(e -> e.isPreloaded()).count());
+        var loaded = nmethods.stream()
+                .map(NMethodObject.class::cast)
+                .filter(e -> e.isMethodLoaded()).toList();
+        assertTrue(loaded.stream().anyMatch(e -> e.getMethod().getKey().equalsIgnoreCase("int java.lang.Math.floorMod(int, int)")));
+        assertTrue(loaded.stream().anyMatch(e -> e.getMethod().getKey().equalsIgnoreCase("void java.lang.Object.<init>()")));
+        assertTrue(loaded.stream().anyMatch(e -> e.getMethod().getKey().equalsIgnoreCase("java.lang.String java.lang.module.ModuleDescriptor.name()")));
+        assertTrue(loaded.stream().anyMatch(e -> e.getMethod().getKey().equalsIgnoreCase("boolean com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack(byte[], int, int, int)")));
+
+        assertTrue(loaded.stream()
+                .filter(e -> e.getMethod().getKey().equalsIgnoreCase("int java.lang.Math.floorMod(int, int)"))
+                .findAny().get().getDescription("", true, true).toAnsi()
+                .contains("It was loaded from the AOT Cache into memory during a training run."));
+    }
 }
