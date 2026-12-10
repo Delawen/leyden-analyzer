@@ -4,10 +4,14 @@ This is an interactive console to help debug what is happening within and with t
 
 This is a work-in-progress and there is no stable interface, commands change as we evolve and use it. Use the `help` command to guide you, don't trust this README blindly.
 
-To be able to run this analyzer, you need to:
-1. Train your app to generate an AOT cache and log using the arguments `-XX:AOTCacheOutput=${FOLDER}/app.aot -Xlog:aot+map=trace,aot+map+oops=trace,aot=warning:file=${FOLDER}/aot.map:none:filesize=0 -Xlog:aot+resolve*=trace,aot+codecache+exit=debug:file=${FOLDER}/training.log:level,tags`
-2. Run your app to generate a production log using the arguments `-XX:AOTCache=${FOLDER}/app.aot -Xlog:class+load=info,aot+codecache=debug:file=${FOLDER}/production.log:level,tags`
-3. Use the previously generated files in `${FOLDER}` on this application as described below
+This tool can read and interpret log files from training and production runs, and the aot cache 
+map file. All those input files are all optional, but the more information you  are able to provide 
+the tool, the better it assess what happened.
+
+The steps to use the analyzer are:
+1. **Training Run** using the (optional) arguments `-XX:AOTCacheOutput=${FOLDER}/app.aot -Xlog:aot+map=trace,aot+map+oops=trace,aot=warning:file=${FOLDER}/aot.map:none:filesize=0 -Xlog:aot+resolve*=trace,aot+codecache+exit=debug:file=${FOLDER}/training.log:level,tags`
+2. **Production Run** using the (optional) arguments `-XX:AOTCache=${FOLDER}/app.aot -Xlog:class+load=info,aot+codecache=debug,aot+codecache+nmethod=info:file=${FOLDER}/production.log:level,tags`
+3. Use the previously generated log files and aot map file in `${FOLDER}`as described below
 
 ## Running the application
 
