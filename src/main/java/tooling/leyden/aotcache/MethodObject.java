@@ -53,6 +53,8 @@ public class MethodObject extends ReferencingElement {
 
     public String returnType;
 
+    public boolean calledDuringProduction;
+
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "method_parameters", joinColumns = @JoinColumn(name = "method_id"))
     @Column(name = "parameter_key")
@@ -64,6 +66,7 @@ public class MethodObject extends ReferencingElement {
 
     MethodObject(String identifier, Playground playground) {
         super(identifier, "Method");
+        this.setCalledDuringProduction(false);
         this.setPlayground(playground);
         String qualifiedName = identifier.substring(identifier.indexOf(" ") + 1);
         if (qualifiedName.contains("(")) {
@@ -96,6 +99,15 @@ public class MethodObject extends ReferencingElement {
         Information.getMyself().updateElement(classObject);
         addReference(classObject);
         classObject.addReference(this);
+    }
+
+
+    public boolean isCalledDuringProduction() {
+        return calledDuringProduction;
+    }
+
+    public void setCalledDuringProduction(boolean calledDuringProduction) {
+        this.calledDuringProduction = calledDuringProduction;
     }
 
     public BasicObject getConstMethod() {
@@ -200,6 +212,12 @@ public class MethodObject extends ReferencingElement {
                 sb.append(AttributedString.NEWLINE);
             }
         }
+
+        if (this.isCalledDuringProduction()) {
+            sb.append(leftPadding).append("This method has been called during production run.");
+            sb.append(AttributedString.NEWLINE);
+        }
+
         sb.append(leftPadding).append("Training Information: ");
         sb.append(AttributedString.NEWLINE);
         var trainingLeftPadding = "  " + leftPadding;

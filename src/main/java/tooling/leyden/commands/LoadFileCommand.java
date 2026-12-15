@@ -18,8 +18,8 @@ import picocli.CommandLine.Command;
 import tooling.leyden.QuarkusPicocliLineApp;
 import tooling.leyden.StatusMessage;
 import tooling.leyden.aotcache.Information;
-import tooling.leyden.aotcache.Playground;
 import tooling.leyden.commands.logparser.AOTMapParser;
+import tooling.leyden.commands.logparser.JFRParser;
 import tooling.leyden.commands.logparser.Parser;
 import tooling.leyden.commands.logparser.ProductionLogParser;
 import tooling.leyden.commands.logparser.TrainingLogParser;
@@ -125,13 +125,20 @@ public class LoadFileCommand extends BaseCommand {
                     .println(parent.getTerminal());
         }
 
-        try (Scanner scanner = new Scanner(Files.newInputStream(path), StandardCharsets.UTF_8)) {
-            while (scanner.hasNextLine() && (background || isRunning())) {
-                try {
-                    consumer.accept(scanner.nextLine());
-                } catch (Exception e) {
-                    //Silently fails, we don't care about weirdly formatted log lines that seem similar
-                    //to other loglines that we know how to process
+        try {
+            if (consumer instanceof JFRParser jfrParser) {
+                //JFR files are binary, they can't be read line by line
+                jfrParser.parse(path, () -> background || isRunning());
+            } else {
+                try (Scanner scanner = new Scanner(Files.newInputStream(path), StandardCharsets.UTF_8)) {
+                    while (scanner.hasNextLine() && (background || isRunning())) {
+                        try {
+                            consumer.accept(scanner.nextLine());
+                        } catch (Exception e) {
+                            //Silently fails, we don't care about weirdly formatted log lines that seem similar
+                            //to other loglines that we know how to process
+                        }
+                    }
                 }
             }
             consumer.postProcessing();
@@ -167,6 +174,15 @@ public class LoadFileCommand extends BaseCommand {
         setupHandle();
         addSourceToPlayground(files);
         load(new ProductionLogParser(this, this.playground), files);
+    }
+
+    @Command(version = "1.0", subcommands = {
+            CommandLine.HelpCommand.class }, description = "Load a JFR recording to add production information.")
+    public void productionJFR(
+            @CommandLine.Parameters(arity = "1..*", paramLabel = "<file>", description = "files to load") Path[] files) {
+        setupHandle();
+        addSourceToPlayground(files);
+        load(new JFRParser(this, this.playground), files);
     }
 
     @Command(version = "1.0", subcommands = {
