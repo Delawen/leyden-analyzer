@@ -1,21 +1,42 @@
 # Java AOT Cache Diagnostics Tool
 
-This is an interactive console to help debug what is happening within and with the [AOT Cache](https://www.youtube.com/watch?v=fiBNDT9r_4I).
+This is an interactive console to analyze what is happening within and with the [Java AOT Cache](https://openjdk.org/projects/leyden/). 
 
-This is a work-in-progress and there is no stable interface, commands change as we evolve and use it. Use the `help` command to guide you, don't trust this README blindly.
+> This may not an up-to-date tutorial. Use the `help` command to guide you, don't trust this README blindly.
 
-This tool can read and interpret log files from training and production runs, and the aot cache 
-map file. All those input files are all optional, but the more information you  are able to provide 
-the tool, the better it assess what happened.
+## How to use this tool
+
+Given input files with data from your training and production run, it can compile information on how your AOT Cache is doing.
+
+### 1.- Prepare your data sources
+
+This tool can read and interpret:
+
+ - Log files:
+   - Training Run: `-Xlog:aot+resolve*=trace,aot+codecache+exit=debug:file=${FOLDER}/training.log:level,tags`
+   - Production Run: `-Xlog:class+load=info,aot+codecache=debug,aot+codecache+nmethod=info:file=${FOLDER}/production.log:level,tags`
+ - AOT Cache map file (the output from the training run): `-Xlog:aot+map=trace,aot+map+oops=trace,aot=warning:file=${FOLDER}/aot.map:none:filesize=0`
+ - JFR files:
+   - Training Run: `-XX:StartFlightRecording=filename=${FOLDER}/training.jfr` 
+   (this file won't be used, but it has to be enabled in training to be able to use it on production too)
+   - Production Run: `-XX:StartFlightRecording=filename=${FOLDER}/production.jfr`
+
+All those input files are optional. But the more information you are able to provide  the tool, the better it can assess what happened. If you want a complete analysis, make sure to add all of those files to the tool.
+
+### 2.- Run your application
 
 The steps to use the analyzer are:
-1. **Training Run** using the (optional) arguments `-XX:AOTCacheOutput=${FOLDER}/app.aot -Xlog:aot+map=trace,aot+map+oops=trace,aot=warning:file=${FOLDER}/aot.map:none:filesize=0 -Xlog:aot+resolve*=trace,aot+codecache+exit=debug:file=${FOLDER}/training.log:level,tags`
-2. **Production Run** using the (optional) arguments `-XX:AOTCache=${FOLDER}/app.aot -Xlog:class+load=info,aot+codecache=debug,aot+codecache+nmethod=info:file=${FOLDER}/production.log:level,tags`
-3. Use the previously generated log files and aot map file in `${FOLDER}`as described below
+1. **Training Run** using the argument `-XX:AOTCacheOutput=${FOLDER}/app.aot` and any/all of the previous optional arguments
+2. **Production Run** using the argument `-XX:AOTCache=${FOLDER}/app.aot`and any/all of the previous optional arguments
+3. Load the previously generated log files and aot map file in `${FOLDER}`into the tool as described below
 
-## Running the application
+Note that if you are doing iterative training, you have to make sure that each run is loaded in a different playground (details below). 
 
-### Pre-packaged files
+### 3.- Running the analyzer
+
+Now that we have all the needed assets, we can run this tool. There are several options on how to run the analyzer.
+
+#### a) Pre-packaged files
 
 You can find some already-packaged jar files on the [releases page](https://github.com/Delawen/leyden-analyzer/releases) that you can download and execute with a simple 
 ```bash
@@ -24,11 +45,11 @@ java -jar leyden-analyzer-*-runner.jar aotCache=${TEST}aot.map productionLog=${T
 
 The arguments are optional, you can load the information at a later step.
 
-### Building and Running
+#### b) Building and Running
 
 Or if you clone this source code, just `mvn package` and then `java -jar target/quarkus-app/quarkus-run.jar` to run it.
 
-### Using JBang
+#### c) Using JBang
 
 Or if you have [JBang](https://jbang.dev) installed, just run:
 
@@ -37,95 +58,87 @@ jbang analyzer@delawen/leyden-analyzer
 ```
 
 > NB: The analyzer is not published officially, so JBang might not always detect that a new version is available.
-In that case run JBang with `--fresh` to force it to download the latest version: `jbang --fresh analyzer@delawen/leyden-analyzer`.
-You might need to be patient because it uses [JitPack](https://jitpack.io) to build the tool on demand.
+> 
+> In that case run JBang with `--fresh` to force it to download the latest version: `jbang --fresh analyzer@delawen/leyden-analyzer`.
+>
+> You might need to be patient because it uses [JitPack](https://jitpack.io) to build the tool on demand.
 
-## How to use it
+### 4.- How to use it
 
-There is a `help` command that is very self-explanatory. Please, use it. 
+There is a `help` command inside the tool that is very self-explanatory. It lists all the available commands. You can use the help command in combination with another command to get information on how to use it, like `help info`.
 
-You can jump to the **[Examples](#examples-of-usage)** if you are in a hurry to quickly answer common questions:
+Most commands are autocompletable, so you can use `tab` to understand what to fill in there.
+
+All commands can be used with the options:
+ - `-v` to show explanations on what the information displayed means
+ - `-hints` to display clues on how to explore further
+
+You can jump to the **[Examples](#examples-of-usage)** and skip the rest of the information if you are in a hurry to quickly answer common questions, but note that those examples may not be up-to-date:
 * [Why is this class in my AOT cache?](#why-is-a-class-stored-in-my-AOT-cache)
 * [Which classes do this class drag into the cache?](#which-classes-do-a-class-drag-into-the-cache)
 * [Why is this class NOT in my AOT cache?](#why-is-a-class-not-in-my-aot-cache)
 * [Why is this method not properly trained?](#why-is-a-method-not-properly-trained)
 * [Is my application properly trained?](#is-my-application-properly-trained)
 
-But they don't contain all the possibilities this tool offers. 
+This tool uses a lot of colors to make reading and understanding easier. As a general guide, this is their meaning:
+ * Green: Good, as expected, you can ignore it.
+ * Red: Warning, bad, note this.
+ * Yellow: Type of asset. Typically, it can be Method, Class, TrainingData,...
+ * Cyan: Identifier for a Class, Method, Warning,...
 
-Really, use the `help` command. Documentation matters.
+The tool uses the concept of playground to group data. You usually have a single playground with training and production information.
 
-### Colors
+But, for example, if you want to compare between two trainings plans and see which one is more effective, you may have two different playgrounds, each of them with training and production data of two separated training plans. The `playground` command will be useful on this case. 
 
-This tool uses a lot of colors to make reading and understanding of the content easier. As a general guide, this is their meaning:
+#### Load data
 
-* Green: Good, as expected, you can ignore it.
-* Red: Warning, bad, note this.
-* Yellow: Type of asset. Typically, it can be Method, Class, TrainingData,...
-* Cyan: Identifier for a Class, Method, Warning,...
+You should start by using the `load` command to load information from different sources. The AOTCache should be loaded first, then the logs, and finally the JFR files.
 
-### Load some information
-
-You should start by using the `load` command to load information from different sources.
-
-You can also load use the same arguments when launching the tool:
+You can also load arguments when launching the tool:
 
 `java -jar target/quarkus-app/quarkus-run.jar aotCache=${TEST}aot.map productionLog=${TEST}.log productionLog=${TEST}-app.out trainingLog=${TEST}training.log*`
 
-Loading an AOT Cache Map File gives a better overview on what the cache contains.
+Note that the AOTCache will be loaded first and the logs will be loaded afterwards. If the AOT Cache map file contains more than one AOT Cache, the logs will be associated to the latest cache.
 
-Loading log files gives a better overview of why things are (or are not) in the cache and detect potential errors.
-
-> **Do not mix logs and caches from different runs.**
+> **Do not mix unrelated logs and caches in the same playground.**
+> 
 > That will lead to inconsistent and wrong analysis.
 
-You may mix logs and aot map files from the same training or production run. Then, the information will complement each other. It is recommended to load first the AOT cache map so when processing the log we already have the details about the elements inside the cache.
+There is a status bar on the bottom of the interactive console showing the current elements loaded in the playground:
 
-There is a status bar on the bottom of the interactive console showing the current elements loaded in our playground:
 ```
-Our Playground contains: 9014 elements | 768 packages | 2 element types | 42 warnings  
+Playground 'default' contains: 98708 assets | 85 packages | 24 asset types | 0 warnings 
 ```
 
-#### Load an AOT Map File
+##### Load an AOT Map File
 
-This is usually the first step. We can add an AOT map file, which are generated with the argument `-Xlog:aot+map=trace:file=aot.
-map:none:filesize=0` when executing a training run.
+This is usually the first step.
 
 ```bash
 load aotCache aot.map
 ```
-```
-Adding aot.map to our analysis...
-This is a big file. The size of this file is 331 MB. This may take a while.
-Consider using the `--background` option to load this file.
-File aot.map added in 5478ms.
-```
-
-After loading the AOT Map File, we can explore the elements that have been saved in the AOT Cache.
 
 #### Load logs
 
-We can load logs for the training or the production run.
+Logs from training and production runs are loaded independently.
 
 ```bash
-load productionLog production.log
-```
-```
-Adding production.log to our analysis...
-File production.log added in 280ms.
+load productionLog production.log*
 ```
 
 ```bash
-load trainingLog training.log
-```
-```
-Adding training.log to our analysis...
-File training.log added in 2925ms.
+load trainingLog training.log*
 ```
 
-After loading some information, we can start the analysis.
+#### Load JFR file (production)
 
-### Show summarized information
+Make sure you only load the JFR file from production.
+
+```bash
+load productionJFR production.jfr
+```
+
+#### Show summarized information
 
 The `info` command is very useful to get a general idea of what is happening in your application:
 
@@ -156,44 +169,19 @@ Methods in AOT Cache: 157.361
       -> Level 4: 2.125 (1,35 %)
 ```
 
-### Listing assets
+#### Listing assets
 
-We have the `ls` command to list what we know is on the cache. Most options in all the commands are autocompletable, so you can use `tab` to understand what to fill in there.
+The `ls` command list what we know is in the cache. 
 
-```bash
-ls 
-```
-```
-[....]
-[Symbol] (Ljava/lang/classfile/ClassFileElement;)Ljava/lang/classfile/ClassFileBuilder;
-[Symbol] (Ljava/lang/classfile/ClassFileElement;)V
-[Symbol] (Ljava/lang/classfile/ClassFileTransform;Ljava/lang/classfile/ClassFileBuilder;)Ljdk/internal/classfile/impl/
-TransformImpl$ResolvedTransform;
-[ConstMethod] void org.infinispan.remoting.transport.jgroups.JGroupsMetricsManagerImpl.lambda$stop$1(org.infinispan.re
-moting.transport.jgroups.JGroupsMetricsManagerImpl$ClusterMetrics)
-[Untrained][Method] void org.infinispan.remoting.transport.jgroups.JGroupsMetricsManagerImpl.lambda$stop$1(org.infinis
-pan.remoting.transport.jgroups.JGroupsMetricsManagerImpl$ClusterMetrics)
-[ConstMethod] void org.infinispan.remoting.transport.jgroups.JGroupsMetricsManagerImpl.onChannelConnected(org.jgroups.
-JChannel, boolean)
-[Untrained][Method] void org.infinispan.remoting.transport.jgroups.JGroupsMetricsManagerImpl.onChannelConnected(org.jg
-roups.JChannel, boolean)
-Found 685694 elements.
-```
+We can filter by several options, like the type of element and package (the parameters are auto-completable with suggestions):
 
-We can filter by type of element and package (the parameters are auto-completable with suggestions):
 ```bash
 ls -t=ConstantPool -pn=sun.util.locale
 ```
-```
-[...]
-[ConstantPool] sun.util.locale.provider.NumberFormatProviderImpl
-[ConstantPool] sun.util.locale.provider.LocaleProviderAdapter$Type
-[ConstantPool] sun.util.locale.provider.LocaleProviderAdapter$$Lambda/0x800000099
-[ConstantPool] sun.util.locale.provider.LocaleResources$ResourceReference
-Found 32 elements.
-```
 
-### Search for warnings
+Use `help ls` to read about all the possible filters.
+
+#### Search for warnings
 
 We can also explore the potential errors/warnings/incidents. They may have been loaded from a log file, or they can be auto-detected.
 
@@ -214,36 +202,11 @@ When listing, the search can be limited for each type of warning with `warning <
 
 If you want to auto-detect issues, you can run the command `warning check`.
 
-```bash
-warning check
-```
-```
-Trying to detect problems...
-000 [Unknown] Preload Warning: Verification failed for org.infinispan.remoting.transport.jgroups.JGroupsRaftManager
-001 [Unknown] Preload Warning: Verification failed for org.apache.logging.log4j.core.async.AsyncLoggerContext
-002 [StoringIntoAOTCache] Element 'org.apache.logging.log4j.core.async.AsyncLoggerContext' of type 'Class' couldn't be
-stored into the AOTcache because: Failed verification
-003 [StoringIntoAOTCache] Element 'org.infinispan.remoting.transport.jgroups.JGroupsRaftManager' of type 'Class' could
-n't be stored into the AOTcache because: Failed verification
-024 [Training] Package 'org.apache.logging' contains 763 classes loaded and not cached.
-025 [Training] Package 'io.reactivex.rxjava3' contains 724 classes loaded and not cached.
-026 [Training] Package 'org.infinispan.server' contains 528 classes loaded and not cached.
-027 [Training] Package 'org.infinispan.protostream' contains 42 methods that were called during training run but lack
-full training (don't have some of the TrainingData objects associated to them).
-028 [Training] Package 'io.reactivex.rxjava3' contains 30 methods that were called during training run but lack full t
-raining (don't have some of the TrainingData objects associated to them).
-029 [Training] Package 'org.apache.logging' contains 20 methods that were called during training run but lack full tra
-ining (don't have some of the TrainingData objects associated to them).
-Found 10 warnings.
-The auto-detected issues may or may not be problematic.
-It is up to the developer to decide that.
-```
-
 > **The auto-detected issues may or may not be problematic. It is up to the developer to decide that.**
 
 You can clean up the list by using the `warning rm <id>` command. 
 
-### Looking for details
+#### Looking for details
 
 To explore a bit more about what is on stored on the cache, we can use the command `describe`. 
 
@@ -299,23 +262,9 @@ describe -i=org.infinispan.server.loader.Loader -t=Class -v
 -----
 ```
 
-This command also shows if an element is part of the Heap root.
-
-```bash
-describe -i="(0xffd2d9b8) java.lang.ModuleLayer" 
-```
-```
------
-|  Object (0xffd2d9b8) java.lang.ModuleLayer on address 0x00000000ffd2d9b8 with size -1.This is a HEAP ROOT element.
-|  This information comes from: 
-|    > AOT Map
-|  This element refers to 7 other elements.
------
-```
-
 #### Tree information
 
-The `tree` command shows related classes and objects (although you can tweak the parameters to show more than classes). It can be used with the `describe` command to check details on elements inside the AOT Cache.
+The `tree` command shows related classes and objects (although you can tweak the parameters to show more than classes). It can be used with the `describe` command to track why an element is stored in the AOT Cache.
 
 The basic tree command shows the graph dependency of what classes are used by the root class. This is useful to understand what classes does the root class trigger to be inside the cache. 
 
@@ -341,6 +290,7 @@ Calculating dependency graph...
        \
         + [Trained][Class] java.lang.Object
 ```
+
 To avoid infinite loops and circular references, each element will be iterated over on the tree only once. Elements that have already appeared on the tree will be colored blue, will be preceded by a `-` sign, and will not have children.
 
 Adding more types of assets help explain the traceability of why those classes are related.
@@ -439,20 +389,7 @@ Note that on all these examples we are using a limitation on the numbers of elem
 
 ### Cleanup
 
-We can clean the loaded files and start from scratch
-
-```bash
-clean
-```
-```
-Cleaned the elements. Load again files to start a new analysis.
-```
-```bash
-ls
-```
-```
-Found 0 elements.
-```
+We can `clean` the loaded files and start from scratch
 
 ### Exiting
 
@@ -461,6 +398,8 @@ Just `exit`.
 ## Examples of Usage
 
 The following section contains examples on how to use this tool to improve your training runs and get better performance thanks to the AOT Cache in Java.
+
+> **These examples may be not complete or be out-of-date.**
 
 ### Why is a class stored in my AOT cache?
 
@@ -609,7 +548,7 @@ That doesn't mean any of those classes or their methods are trained. This explai
 
 [Storing metadata related to classes in the AOT cache reduces startup time](https://openjdk.org/jeps/483), so it is in your best interest to make sure all the classes used in your application are stored in the AOT cache.
 
-On this case, we know the metadata of a certain class is not added to the AOT cache when it should have been. Maybe we loaded an aot cache map previously and didn't find it there, even when the production run shows that those classes are being used.
+On this case, we know the metadata of a certain class is not added to the AOT cache when it should have been. Maybe we loaded an aot cache map and didn't find it there, even when the production run shows that those classes are being used.
 
 To find the root cause, we load a production log run to add information about which classes were used during production and where they were loaded from. 
 
@@ -640,7 +579,9 @@ ls -t=Class --use=notCached
 Found 1819 elements.
 ```
 
-If the class is not on this list, this means that the class was not even loaded during the production run. Which means it was never used during the production run. There is no fixing here, the problem is that you expect a class to be used when your application doesn't use it. If you think the class should have been loaded during production run, check your code and logs to understand why it was not used. Maybe some configuration issue?
+If the class is not on this list, this means that the class was not even loaded during the production run. Which means it was never used during the production run.
+
+There is no fixing here, the problem is that you expect a class to be used when your application doesn't use it. If you think the class should have been loaded during production run, check your code and logs to understand why it was not used. Maybe some configuration issue?
 
 **If the class is on this list**, we can determine if it is part of the AOT cache by using the `describe` command.
 
