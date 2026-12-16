@@ -81,15 +81,24 @@ class InfoCommand extends BaseCommand {
         percentFormat.setMaximumFractionDigits(2);
         percentFormat.setMinimumFractionDigits(2);
 
-        //Get information from log
-        var extClasses = Double.valueOf(parent.getInformation().getStatistic("[LOG] Classes not loaded from AOT Cache", -1).getValue());
-        var extLambdas = Double.valueOf(parent.getInformation().getStatistic("[LOG] Lambda Methods not loaded from AOT Cache", 0).getValue());
-        var classesLog = Double.valueOf(parent.getInformation().getStatistic("[LOG] Classes loaded from AOT Cache", -1).getValue());
-
         CommonParameters params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "Class" });
         var futureClasses = parent.getInformation().getFutureElements(params);
+        params = new CommonParameters();
+        params.setTypes(new String[] { "Class" });
+        params.setUse(CommonParameters.ElementsToUse.notCached);
+        var futureExtClasses = parent.getInformation().getFutureElements(params);
+        params = new CommonParameters();
+        params.setTypes(new String[] { "Class" });
+        params.setUse(CommonParameters.ElementsToUse.notCached);
+        params.setLambdas(true);
+        var futureExtLambdas = parent.getInformation().getFutureElements(params);
+        params = new CommonParameters();
+        params.setTypes(new String[] { "Class" });
+        params.setUse(CommonParameters.ElementsToUse.cached);
+        params.setLambdas(true);
+        var futureLambdas = parent.getInformation().getFutureElements(params);
         params = new CommonParameters();
         params.setLoaded(WhichRun.training);
         params.setUse(CommonParameters.ElementsToUse.cached);
@@ -165,25 +174,26 @@ class InfoCommand extends BaseCommand {
         params.setTypes(new String[] { "C2Blob" });
         var futureC2Blob = parent.getInformation().getFutureElements(params);
 
-    var lambdas = Double.valueOf(parent.getInformation().getStatistic("[LOG] Lambda Methods loaded from AOT Cache", 0).getValue());
+        var lambdas = getFutureDouble(futureLambdas);
         final double methodsSize = getFutureDouble(futureMethodsSize);
 
         (new AttributedString("PRODUCTION RUN: ", blueFormat)).println(parent.getTerminal());
         printVerboseInfo("This section reflects how the production run performed.");
         double classes = getFutureDouble(futureClasses);
+        double extClasses = getFutureDouble(futureExtClasses);
         if (extClasses < 0) {
             (new AttributedString(
-                    "Production run information is missing.", redFormat)).println(parent.getTerminal());
+                    "Production run information is missing." + extClasses, redFormat)).println(parent.getTerminal());
             printVerboseTip("Please, load a log that represents a production run using the AOT Cache.");
             printVerboseTip("To create the log, you should at least use the following tags: " +
                     "-Xlog:class+load=info,aot+resolve*=trace,aot+codecache+exit=debug,aot=warning:file=./.....aot.log:level,tags");
         } else {
             (new AttributedString("Classes loaded: ", AttributedStyle.DEFAULT)).println(parent.getTerminal());
             printVerboseInfo("Classes used during production run.");
-            printPercentage("  -> Cached:", classesLog + extClasses, percentFormat, greenFormat, classesLog);
+            printPercentage("  -> Cached:", classes + extClasses, percentFormat, greenFormat, classes);
             printVerboseInfo("Cached classes are the ones that were loaded from the AOT Cache. " +
                     "The higher the percentage here, the better.");
-            printPercentage("  -> Not Cached:", classesLog + extClasses, percentFormat, redFormat, extClasses);
+            printPercentage("  -> Not Cached:", classes + extClasses, percentFormat, redFormat, extClasses);
             printVerboseInfo("Classes that were used during production that were not loaded from the AOT Cache. ");
             printVerboseTip("You can find them with the command 'ls --loaded=production --use=notCached'. ");
 
@@ -196,6 +206,7 @@ class InfoCommand extends BaseCommand {
                 printVerboseTip("You can find them with the command 'ls --loaded=training --use=cached'. ");
             }
 
+            var extLambdas = getFutureDouble(futureExtLambdas);
             printPercentage("Lambda Methods: ", methodsSize, percentFormat, greenFormat, lambdas + extLambdas);
             printVerboseInfo("How many lambda methods your production run used.");
             printVerboseInfo("Each lambda method is represented on the JVM with an inner class.");
@@ -248,87 +259,81 @@ class InfoCommand extends BaseCommand {
         }
 
         var methodCounters = getFutureDouble(futureMethodCounters);
-        if (methodCounters < 1) {
-            (new AttributedString(
-                    "Method training information is missing. " +
-                            AttributedString.NEWLINE +
-                            "If you are using JDK26+, please load an aot map. " +
-                            AttributedString.NEWLINE +
-                            "If you are using JDK25, please upgrade your JDK to get this information.",
-                    redFormat))
-                    .println(parent.getTerminal());
-        } else {
-            (new AttributedString(" - Methods in AOT Cache: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString(intFormat.format(methodsSize), greenFormat)).println(parent.getTerminal());
-            printVerboseInfo("Methods whose metadata has been stored on the Cache.");
 
-            printPercentage("    -> MethodCounters: ", methodsSize, percentFormat, greenFormat,
-                    methodCounters);
-            printVerboseInfo("How many of those methods were run a significant amount of times.");
-            printPercentage("    -> MethodData: ", methodsSize, percentFormat, greenFormat,
-                    getFutureDouble(futureMethodData));
-            printPercentage("    -> MethodTrainingData: ", methodsSize, percentFormat, greenFormat,
-                    getFutureDouble(futureMethodTrainingData));
-            printVerboseInfo("MethodData and MethodTrainingData shows how many of those methods were profiled " +
-                    "and to what extent.");
+        (new AttributedString(" - Methods in AOT Cache: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+        (new AttributedString(intFormat.format(methodsSize), greenFormat)).println(parent.getTerminal());
+        printVerboseInfo("Methods whose metadata has been stored on the Cache.");
 
-            Map<Integer, Integer> trainingCompilationLevels = new HashMap<>();
-            try {
-                futureMethods.get().forEach(e -> {
-                    MethodObject method = (MethodObject) e;
-                    for (Map.Entry<Integer, Element> entry : method.getCompileTrainingDataElements().entrySet()) {
+        printPercentage("    -> MethodCounters: ", methodsSize, percentFormat, greenFormat,
+                methodCounters);
+        printVerboseInfo("How many of those methods were run a significant amount of times.");
+        printPercentage("    -> MethodData: ", methodsSize, percentFormat, greenFormat,
+                getFutureDouble(futureMethodData));
+        printPercentage("    -> MethodTrainingData: ", methodsSize, percentFormat, greenFormat,
+                getFutureDouble(futureMethodTrainingData));
+        printVerboseInfo("MethodData and MethodTrainingData shows how many of those methods were profiled " +
+                "and to what extent.");
+
+        Map<Integer, Integer> trainingCompilationLevels = new HashMap<>();
+        try {
+            futureMethods.get().forEach(e -> {
+                MethodObject method = (MethodObject) e;
+
+                io.quarkus.narayana.jta.QuarkusTransaction.joiningExisting().run(() -> {
+                    for (Map.Entry<Integer, Element> entry : ((MethodObject)Information.getMyself().refresh(method)).getCompileTrainingDataElements().entrySet()) {
                         trainingCompilationLevels.putIfAbsent(entry.getKey(), 0);
                         trainingCompilationLevels.replace(entry.getKey(), trainingCompilationLevels.get(entry.getKey()) + 1);
                     }
                 });
+            });
+        } catch (Exception e) {
+        }
+
+        (new AttributedString("  -> CompileTrainingData: ",
+                AttributedStyle.DEFAULT)).println(parent.getTerminal());
+        printVerboseInfo("Information to compile methods to different levels/tiers of compilation.");
+        for (Integer level : trainingCompilationLevels.keySet().stream().sorted().toList()) {
+            printPercentage("      -> Level " + level + ": ", methodsSize, percentFormat,
+                    greenFormat, Double.valueOf(trainingCompilationLevels.get(level)));
+        }
+        printVerboseInfo("The same method could store information to compile on more than one level. " +
+                "Percentages reflect the percentage of methods compiled to this level.");
+        printVerboseTip("You can find compilation levels of any method with the command " +
+                "'describe -t=Method -i=\"void com.example.Class.method(com.example.Argument, com.example.Argument2)\"'.");
+
+
+        Double nmethods = getFutureDouble(futureNMethodCount);
+        printVerboseInfo("Summarized information of what is inside the Code Cache.");
+        printVerboseTip("This section is only available on newer versions of the JDK.");
+        if (nmethods > 0) {
+            Map<Integer, Integer> compilationLevels = new HashMap<>();
+            try {
+                futureNMethod.get().forEach(e -> {
+                    int compilationLevel = ((NMethodObject) e).getCompilationLevel();
+                    compilationLevels.putIfAbsent(compilationLevel, 0);
+                    compilationLevels.replace(compilationLevel, compilationLevels.get(compilationLevel) + 1);
+                });
             } catch (Exception e) {
             }
-
-            (new AttributedString("  -> CompileTrainingData: ",
-                    AttributedStyle.DEFAULT)).println(parent.getTerminal());
-            printVerboseInfo("Information to compile methods to different levels/tiers of compilation.");
-            for (Integer level : trainingCompilationLevels.keySet().stream().sorted().toList()) {
-                printPercentage("      -> Level " + level + ": ", methodsSize, percentFormat,
-                        greenFormat, Double.valueOf(trainingCompilationLevels.get(level)));
+            (new AttributedString("Code Cache:", AttributedStyle.DEFAULT)).println(parent.getTerminal());
+            (new AttributedString(" - NMethods: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + nmethods.intValue(), greenFormat)).println(parent.getTerminal());
+            printVerboseInfo("Code compiled stored on the cache");
+            for (Integer level : compilationLevels.keySet().stream().sorted().toList()) {
+                printPercentage("      -> Tier " + level + ": ", nmethods, percentFormat,
+                        greenFormat, Double.valueOf(compilationLevels.get(level)));
             }
-            printVerboseInfo("The same method could store information to compile on more than one level. " +
-                    "Percentages reflect the percentage of methods compiled to this level.");
-            printVerboseTip("You can find compilation levels of any method with the command " +
-                    "'describe -t=Method -i=\"void com.example.Class.method(com.example.Argument, com.example.Argument2)\"'.");
+            (new AttributedString(" - Adapters: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + getFutureLong(futureAdapter), greenFormat)).println(parent.getTerminal());
+            (new AttributedString(" - StubGenBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + getFutureLong(futureStubGenBlob), greenFormat)).println(parent.getTerminal());
+            (new AttributedString(" - SharedBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + getFutureLong(futureSharedBlob), greenFormat)).println(parent.getTerminal());
+            (new AttributedString(" - C1Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + getFutureLong(futureC1Blob), greenFormat)).println(parent.getTerminal());
+            (new AttributedString(" - C2Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            (new AttributedString("" + getFutureLong(futureC2Blob), greenFormat)).println(parent.getTerminal());
 
-
-            Double nmethods = getFutureDouble(futureNMethodCount);
-            printVerboseInfo("Summarized information of what is inside the Code Cache.");
-            printVerboseTip("This section is only available on newer versions of the JDK.");
-            if (nmethods > 0) {
-                Map<Integer, Integer> compilationLevels = new HashMap<>();
-                try {
-                    futureNMethod.get().forEach(e -> {
-                        int compilationLevel = ((NMethodObject) e).getCompilationLevel();
-                        compilationLevels.putIfAbsent(compilationLevel, 0);
-                        compilationLevels.replace(compilationLevel, compilationLevels.get(compilationLevel) + 1);
-                    });
-                } catch (Exception e) {
-                }
-                (new AttributedString("Code Cache:", AttributedStyle.DEFAULT)).println(parent.getTerminal());
-                (new AttributedString(" - NMethods: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + nmethods.intValue(), greenFormat)).println(parent.getTerminal());
-                printVerboseInfo("Code compiled stored on the cache");
-                for (Integer level : compilationLevels.keySet().stream().sorted().toList()) {
-                    printPercentage("      -> Tier " + level + ": ", nmethods, percentFormat,
-                            greenFormat, Double.valueOf(compilationLevels.get(level)));
-                }
-                (new AttributedString(" - Adapters: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + getFutureLong(futureAdapter), greenFormat)).println(parent.getTerminal());
-                (new AttributedString(" - StubGenBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + getFutureLong(futureStubGenBlob), greenFormat)).println(parent.getTerminal());
-                (new AttributedString(" - SharedBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + getFutureLong(futureSharedBlob), greenFormat)).println(parent.getTerminal());
-                (new AttributedString(" - C1Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + getFutureLong(futureC1Blob), greenFormat)).println(parent.getTerminal());
-                (new AttributedString(" - C2Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-                (new AttributedString("" + getFutureLong(futureC2Blob), greenFormat)).println(parent.getTerminal());
-            }
         }
     }
 
