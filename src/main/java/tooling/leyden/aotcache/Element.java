@@ -33,7 +33,7 @@ public abstract class Element {
     @Column(name = "dbId")
     private Long dbId;
 
-    @Column(name = "element_key", length = 4096)
+    @Column(name = "element_key", length = 8192)
     private String key;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)

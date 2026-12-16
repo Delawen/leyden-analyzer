@@ -25,7 +25,7 @@ public class ReferencingElement extends Element {
     )
     private final Set<Element> references = new HashSet<>();
 
-    @jakarta.persistence.Column(length = 4096)
+    @jakarta.persistence.Column(length = 8192)
     protected String name;
 
     public ReferencingElement() {
