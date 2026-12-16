@@ -129,6 +129,10 @@ public class CommonParameters {
         this.trained = trained;
     }
 
+    public void setLambdas(Boolean lambdas) {
+        this.lambdas = lambdas;
+    }
+
     public Boolean getLambdas() {
         return lambdas;
     }
