@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import org.jline.utils.AttributedString;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
+import tooling.leyden.commands.CommonParameters;
 
 /**
  * This element represents a class inside the AOT Cache.
@@ -119,7 +120,7 @@ public class ClassObject extends ReferencingElement {
         }
 
         int trained = 0;
-        Collection<MethodObject> methods = Information.getMyself().getMethods(this);
+        Collection<MethodObject> methods = Information.getMyself().getMethods(null, null,this, CommonParameters.ElementsToUse.cached);
         if (!methods.isEmpty()) {
             sb.append(AttributedString.NEWLINE);
             sb.append(leftPadding).append("This class has ");

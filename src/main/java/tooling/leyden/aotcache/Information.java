@@ -10,12 +10,7 @@ import java.util.stream.Stream;
 import io.quarkus.arc.Arc;
 
 import io.quarkus.arc.Unremovable;
-import io.quarkus.narayana.jta.QuarkusTransaction;
 import jakarta.inject.Singleton;
-import jakarta.persistence.TypedQuery;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 import org.jspecify.annotations.NonNull;
 import tooling.leyden.commands.CommonParameters;
 
@@ -571,7 +566,11 @@ public class Information {
         return elementRepository().getCompiledLevels(playground);
     }
 
-    public Collection<MethodObject> getMethods(ClassObject classObject) {
-        return elementRepository().getMethods(classObject);
+    public List<MethodObject> getMethods(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
+        return elementRepository().getMethods(hasNMethods, whichRun, classObject, elementsToUse);
+    }
+
+    public Long getMethodsCount(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
+        return elementRepository().getMethodsCount(hasNMethods, whichRun, classObject, elementsToUse);
     }
 }
