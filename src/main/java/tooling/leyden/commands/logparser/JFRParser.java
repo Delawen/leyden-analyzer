@@ -154,6 +154,7 @@ public class JFRParser extends Parser {
             MethodObject method = (MethodObject) ElementFactory.getOrCreate(entry.getKey(), "Method", null, getPlayground());
             method.setCalledDuringProduction(true);
             method.getClassObject().setLoaded(Element.WhichRun.Production);
+            method.setLoaded(Element.WhichRun.Production);
             method.addSource(getSource());
             Information.getMyself().updateElement(method);
         }

@@ -19,6 +19,7 @@ import jdk.jfr.Recording;
 import jdk.jfr.StackTrace;
 import tooling.leyden.aotcache.Element;
 import tooling.leyden.aotcache.Information;
+import tooling.leyden.aotcache.MethodObject;
 import tooling.leyden.commands.CommonParameters;
 import tooling.leyden.commands.DefaultTest;
 import tooling.leyden.commands.LoadFileCommand;
@@ -36,14 +37,10 @@ class JFRParserTest extends DefaultTest {
 
     @Test
     void readsMethodsFromJFR() throws Exception {
+        io.quarkus.narayana.jta.QuarkusTransaction.begin();
         parser.updatePlayground();
         Path file = Path.of(this.getClass().getResource("test.jfr").toURI());
-        try {
-            parser.parse(file, () -> true);
-        } finally {
-            Files.deleteIfExists(file);
-        }
-        io.quarkus.narayana.jta.QuarkusTransaction.joiningExisting().run(() -> parser.actualPostProcessing());
+        parser.parse(file, () -> true);
 
         Map<String, Instant> methods = parser.getMethodsCalled();
         assertTrue(methods.containsKey("void jvm.performance.benchmarks.HelloWorld.main(java.lang.String[])"), methods.keySet().toString());
@@ -51,6 +48,15 @@ class JFRParserTest extends DefaultTest {
         assertEquals(0, methods.get("void jvm.performance.benchmarks.HelloWorld.main(java.lang.String[])")
                 .compareTo(Instant.parse("2026-12-15T12:28:52.850750306Z")));
 
+        parser.actualPostProcessing();
+        CommonParameters params = new CommonParameters();
+        params.setName("void jvm.performance.benchmarks.HelloWorld.main(java.lang.String[])");
+        params.setTypes(new String[] {"Method"});
+        params.setUse(CommonParameters.ElementsToUse.both);
+        MethodObject methodObject = (MethodObject) Information.getMyself().getElements(params).findAny().get();
+        assertTrue(methodObject.isCalledDuringProduction());
+        assertEquals(Element.WhichRun.Production, methodObject.wasLoaded());
+        assertEquals(Element.WhichRun.Production, methodObject.getClassObject().wasLoaded());
     }
 
 
