@@ -51,8 +51,6 @@ class MethodCommand extends BaseCommand {
         parameters.setTypes(new String[]{"Method"});
         Stream<MethodObject> methods = parent.getInformation().getElements(parameters)
                 .map(e -> (MethodObject) e);
-        methods = methods.sorted(Comparator.comparing(Element::getKey)
-                .thenComparing(Element::getType));
         if (tier != null) {
             methods = methods.filter(m -> m.getWhoReferencesMe().parallelStream()
                     .anyMatch(e -> e.getType().equalsIgnoreCase("NMethod")
@@ -72,6 +70,8 @@ class MethodCommand extends BaseCommand {
         }
 
         methods = methods.peek(item -> counter.incrementAndGet());
+        methods = methods.sorted(Comparator.comparing(Element::getKey)
+                .thenComparing(Element::getType));
         return methods;
     }
 
