@@ -117,6 +117,18 @@ public class ElementRepository implements PanacheRepository<Element> {
     }
 
     public List<Element> findByParameters(CommonParameters parameters, Playground playground) {
+        CriteriaQuery<Element> query = createQuery(parameters, playground);
+        var res = getSession().createQuery(query).getResultList();
+        res.sort(Comparator.comparing(Element::getKey).thenComparing(Element::getType));
+        return res;
+    }
+
+    public Long countByParameters(CommonParameters parameters, Playground playground) {
+        CriteriaQuery<Element> query = createQuery(parameters, playground);
+        return getSession().createQuery(query).getResultCount();
+    }
+
+    private @NonNull CriteriaQuery<Element> createQuery(CommonParameters parameters, Playground playground) {
         HibernateCriteriaBuilder cb = getSession().getCriteriaBuilder();
         CriteriaQuery<Element> query = cb.createQuery(Element.class);
         Root<Element> e = query.from(Element.class);
@@ -213,9 +225,7 @@ public class ElementRepository implements PanacheRepository<Element> {
         }
 
         query.select(e).where(where.toArray(new Predicate[0]));
-        var res = getSession().createQuery(query).getResultList();
-        res.sort(Comparator.comparing(Element::getKey).thenComparing(Element::getType));
-        return res;
+        return query;
     }
 
     private Predicate matchesPackage(HibernateCriteriaBuilder cb, Root<Element> e, String pn) {
