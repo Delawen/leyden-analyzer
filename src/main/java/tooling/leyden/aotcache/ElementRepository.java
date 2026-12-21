@@ -192,7 +192,7 @@ public class ElementRepository implements PanacheRepository<Element> {
         }
 
         if (parameters.getReferencing() != null) {
-            Join<Element, Element> ref = cb.treat(e, ReferencingElement.class).join("references");
+            Join<ReferencingElement, Element> ref = cb.treat(e, ReferencingElement.class).join("references");
             where.add(cb.equal(ref.get("key"), parameters.getReferencing()));
         }
 
