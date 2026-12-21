@@ -588,9 +588,15 @@ public class Information {
     }
 
     public Stream<MethodObject> findMethods(AtomicInteger counter, CommonParameters parameters,
-                                               Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
-                                               Playground playground) {
+                                            Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                            Playground playground) {
         return elementRepository().findMethods(counter, parameters, tier, trainingTier, hasBeenCompiled, playground);
+    }
+
+    public Long getMethodsCount(CommonParameters parameters,
+                                            Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                            Playground playground) {
+        return elementRepository().findMethods(new AtomicInteger(), parameters, tier, trainingTier, hasBeenCompiled, playground).count();
     }
 
 
