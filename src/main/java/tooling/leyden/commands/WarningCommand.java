@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
@@ -127,16 +128,15 @@ class WarningCommand extends BaseCommand {
         parameters.setExcludePackageName(excludedPackages);
         parameters.setTrained(false);
         parameters.setUse(CommonParameters.ElementsToUse.cached);
-        parent.getInformation().getElements(parameters)
-                .map(MethodObject.class::cast)
+        parent.getInformation().findMethods(new AtomicInteger(), parameters,
+                        null, null, null, Information.getMyself().getPlaygroundObject())
                 .forEach(method -> {
                     final var classObject = method.getClassObject();
                     addToPackageList(classObject, packages);
                 });
 
         String warningString = " methods that were called several times during training run but lack full training (don't have"
-                +
-                " some of the CompileTrainingData objects associated to them).";
+                + " some of the CompileTrainingData objects associated to them).";
         getTopPackages(packages, warningString, result, WarningType.MethodTraining);
 
         return result;

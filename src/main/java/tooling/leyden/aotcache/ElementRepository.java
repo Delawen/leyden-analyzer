@@ -11,6 +11,7 @@ import jakarta.persistence.Tuple;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
@@ -218,7 +219,7 @@ public class ElementRepository implements PanacheRepository<Element> {
             Predicate classTrained = trained
                     ? cb.isNotNull(cb.treat(e, ClassObject.class).get("klassTrainingData"))
                     : cb.isNull(cb.treat(e, ClassObject.class).get("klassTrainingData"));
-            JpaExpression<Map<Integer, Long>> compileIds = (JpaExpression<Map<Integer, Long>>) cb.treat(e, MethodObject.class).<Map<Integer, Long>>get("compileTrainingDataIds");
+            JpaExpression<Map<Integer, Long>> compileIds = cb.treat(e, MethodObject.class).get("compileTrainingDataIds");
             Predicate methodTrained = trained ? cb.isMapNotEmpty(compileIds) : cb.isMapEmpty(compileIds);
             where.add(cb.or(
                     cb.equal(e.type(), NMethodObject.class),
@@ -231,10 +232,13 @@ public class ElementRepository implements PanacheRepository<Element> {
     }
 
     private Predicate matchesPackage(HibernateCriteriaBuilder cb, Root<Element> e, String pn) {
+        if (!pn.endsWith("%")) {
+            pn = pn + "%";
+        }
         return cb.or(
                 cb.and(cb.equal(e.type(), ClassObject.class), cb.like(cb.treat(e, ClassObject.class).get("packageName"), pn)),
-                cb.and(cb.equal(e.type(), MethodObject.class), cb.like(cb.treat(e, MethodObject.class).get("name"), pn)),
-                cb.and(cb.equal(e.type(), InstanceObject.class), cb.like(e.get("key"), pn)));
+                cb.and(cb.equal(e.type(), MethodObject.class), cb.like(cb.treat(e, MethodObject.class).<MethodObject, ClassObject>join("classObject", JoinType.LEFT).get("packageName"), pn)),
+                cb.and(cb.equal(e.type(), InstanceObject.class), cb.like(cb.treat(e, InstanceObject.class).<InstanceObject, ClassObject>join("instanceOf", JoinType.LEFT).get("packageName"), pn)));
     }
 
     public void addRelationship(Long ref, Long e) {
@@ -434,7 +438,6 @@ public class ElementRepository implements PanacheRepository<Element> {
             where.add(hasBeenCompiled ? compiled : cb.not(compiled));
         }
         query.where(where.toArray(new Predicate[0]));
-
         Stream<MethodObject> methods = getSession().createQuery(query).stream()
                 .map(m -> (MethodObject) m);
 
