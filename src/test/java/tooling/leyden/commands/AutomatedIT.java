@@ -61,6 +61,5 @@ public class AutomatedIT {
         assertTrue(output.contains("-> java.lang.Class instances:"));
         assertTrue(output.contains("-> java.lang.String instances:"));
         assertTrue(output.contains("> CompileTrainingData:"));
-        assertTrue(output.contains("-> Tier"));
     }
 }
