@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
@@ -585,4 +586,12 @@ public class Information {
     public Long getMethodsCount(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
         return elementRepository().getMethodsCount(hasNMethods, whichRun, classObject, elementsToUse);
     }
+
+    public Stream<MethodObject> findMethods(AtomicInteger counter, CommonParameters parameters,
+                                               Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                               Playground playground) {
+        return elementRepository().findMethods(counter, parameters, tier, trainingTier, hasBeenCompiled, playground);
+    }
+
+
 }

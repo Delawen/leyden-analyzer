@@ -1,6 +1,8 @@
 package tooling.leyden.aotcache;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
 
 import io.quarkus.arc.Unremovable;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -401,5 +403,57 @@ public class ElementRepository implements PanacheRepository<Element> {
 
         query.select(elementRoot).where(where.toArray(new Predicate[0]));
         return query;
+    }
+
+
+    public Stream<MethodObject> findMethods(AtomicInteger counter, CommonParameters parameters,
+                                            Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                            Playground playground) {
+        parameters.setTypes(new String[]{"Method"});
+        var query = createQuery(parameters, playground);
+
+        Root<Element> e = (Root<Element>) query.getRoots().iterator().next();
+        HibernateCriteriaBuilder cb = getSession().getCriteriaBuilder();
+        List<Predicate> where = new ArrayList<>();
+        if (query.getRestriction() != null) {
+            where.add(query.getRestriction());
+        }
+
+        if (tier != null) {
+            // Is there any NMethod compiled at this tier referencing the method?
+            where.add(cb.exists(nmethodsReferencingMethod(query, cb, e, tier)));
+        }
+        if (trainingTier != null) {
+            // The method has compile training data for this tier
+            var compileTrainingData = cb.treat(e, MethodObject.class)
+                    .<MethodObject, Integer, Long>joinMap("compileTrainingDataIds");
+            where.add(cb.equal(compileTrainingData.key(), trainingTier));
+        }
+        if (hasBeenCompiled != null) {
+            Predicate compiled = cb.exists(nmethodsReferencingMethod(query, cb, e, null));
+            where.add(hasBeenCompiled ? compiled : cb.not(compiled));
+        }
+        query.where(where.toArray(new Predicate[0]));
+
+        Stream<MethodObject> methods = getSession().createQuery(query).stream()
+                .map(m -> (MethodObject) m);
+
+        methods = methods.peek(item -> counter.incrementAndGet());
+        methods = methods.sorted(Comparator.comparing(Element::getKey)
+                .thenComparing(Element::getType));
+        return methods;
+    }
+
+    private Subquery<Long> nmethodsReferencingMethod(CriteriaQuery<?> query, HibernateCriteriaBuilder cb,
+                                                     Root<Element> method, Integer tier) {
+        Subquery<Long> subquery = query.subquery(Long.class);
+        Root<NMethodObject> nmethod = subquery.from(NMethodObject.class);
+        Join<NMethodObject, Element> ref = nmethod.join("references");
+        List<Predicate> conditions = new ArrayList<>();
+        conditions.add(cb.equal(ref.get("dbId"), method.get("dbId")));
+        if (tier != null) {
+            conditions.add(cb.equal(nmethod.get("compilationLevel"), tier));
+        }
+        return subquery.select(nmethod.<Long>get("dbId")).where(conditions.toArray(new Predicate[0]));
     }
 }

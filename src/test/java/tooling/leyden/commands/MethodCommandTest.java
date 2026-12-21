@@ -3,6 +3,7 @@ package tooling.leyden.commands;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import tooling.leyden.aotcache.Information;
 import tooling.leyden.aotcache.NMethodObject;
 import tooling.leyden.commands.autocomplete.WhichRun;
 import tooling.leyden.commands.logparser.AOTMapParser;
@@ -68,7 +69,8 @@ class MethodCommandTest extends DefaultTest {
     void showAllMethods() {
         command.parameters = new CommonParameters();
         command.parameters.loaded = WhichRun.all;
-        var elements =  command.findElements(counter).toList();
+        var elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(3, counter.get());
         assertTrue(elements.stream().allMatch(e -> e.getType().equalsIgnoreCase("Method")));
         assertTrue(elements.stream().anyMatch(e ->
@@ -84,13 +86,15 @@ class MethodCommandTest extends DefaultTest {
         command.parameters = new CommonParameters();
         command.parameters.loaded = WhichRun.all;
         command.parameters.trained = true;
-        var elements =  command.findElements(counter).toList();
+        var elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(1, counter.get());
         assertTrue(elements.stream().allMatch(e -> e.isTrained()));
 
         command.parameters.trained = false;
         counter = new AtomicInteger();
-        elements =  command.findElements(counter).toList();
+        elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(2, counter.get());
         assertTrue(elements.stream().noneMatch(e -> e.isTrained()));
     }
@@ -100,14 +104,16 @@ class MethodCommandTest extends DefaultTest {
         command.parameters = new CommonParameters();
         command.parameters.loaded = WhichRun.all;
         command.hasBeenCompiled = true;
-        var elements =  command.findElements(counter).toList();
+        var elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(2, counter.get());
         assertTrue(elements.stream().allMatch(e ->
                 e.getWhoReferencesMe().stream().anyMatch(r -> r.getType().equals("NMethod"))));
 
         command.hasBeenCompiled = false;
         counter = new AtomicInteger();
-        elements =  command.findElements(counter).toList();
+        elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(1, counter.get());
         assertTrue(elements.stream().allMatch(e ->
                 e.getWhoReferencesMe().stream().noneMatch(r -> r.getType().equals("NMethod"))));
@@ -118,12 +124,14 @@ class MethodCommandTest extends DefaultTest {
         command.parameters = new CommonParameters();
         command.parameters.loaded = WhichRun.all;
         command.tier = -1;
-        var elements =  command.findElements(counter).toList();
+        var elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(0, counter.get());
 
         command.tier = 2;
         counter = new AtomicInteger();
-        elements =  command.findElements(counter).toList();
+        elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(1, counter.get());
         assertTrue(elements.stream().allMatch(e ->
                 e.getWhoReferencesMe().stream().anyMatch(r ->
@@ -131,7 +139,8 @@ class MethodCommandTest extends DefaultTest {
 
         command.tier = 4;
         counter = new AtomicInteger();
-        elements =  command.findElements(counter).toList();
+        elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(1, counter.get());
         assertTrue(elements.stream().allMatch(e ->
                 e.getWhoReferencesMe().stream().anyMatch(r ->
@@ -143,22 +152,26 @@ class MethodCommandTest extends DefaultTest {
         command.parameters = new CommonParameters();
         command.parameters.loaded = WhichRun.all;
         command.trainingTier = -1;
-        command.findElements(counter).toList();
+        command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(0, counter.get());
 
         command.trainingTier = 3;
         counter = new AtomicInteger();
-        var elements =  command.findElements(counter).toList();
+        var elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(1, counter.get());
         assertTrue(elements.stream().allMatch(e -> e.getCompileTrainingData().containsKey(3)));
 
         command.trainingTier = 2;
         counter = new AtomicInteger();
-        command.findElements(counter).toList();
+        command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(0, counter.get());
 
         command.trainingTier = 4;
-        elements =  command.findElements(counter).toList();
+        elements =  command.findMethods(counter, command.parameters, command.tier,
+                command.trainingTier, command.hasBeenCompiled, Information.getMyself().getPlaygroundObject()).toList();
         assertEquals(0, counter.get());
         assertTrue(elements.stream().allMatch(e -> e.getCompileTrainingData().containsKey(4)));
     }
