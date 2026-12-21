@@ -2,9 +2,7 @@ package tooling.leyden.commands;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
-import tooling.leyden.aotcache.Element;
-import tooling.leyden.aotcache.MethodObject;
-import tooling.leyden.aotcache.NMethodObject;
+import tooling.leyden.aotcache.*;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -39,7 +37,8 @@ class MethodCommand extends BaseCommand {
             "List methods available on the cache." })
     public void ls() {
         final var counter = new AtomicInteger();
-        var methods = findElements(counter);
+        var methods = findMethods(counter, parameters, tier, trainingTier, hasBeenCompiled,
+                Information.getMyself().getPlaygroundObject());
         final var elements = methods.iterator();
         while (isRunning() && elements.hasNext()) {
             elements.next().toAttributedString().println(parent.getTerminal());
@@ -47,32 +46,10 @@ class MethodCommand extends BaseCommand {
         parent.getOut().println("Found " + counter.get() + " elements.");
     }
 
-    protected Stream<MethodObject> findElements(AtomicInteger counter) {
-        parameters.setTypes(new String[]{"Method"});
-        Stream<MethodObject> methods = parent.getInformation().getElements(parameters)
-                .map(e -> (MethodObject) e);
-        if (tier != null) {
-            methods = methods.filter(m -> m.getWhoReferencesMe().parallelStream()
-                    .anyMatch(e -> e.getType().equalsIgnoreCase("NMethod")
-                            && ((NMethodObject)e).getCompilationLevel().equals(tier)));
-        }
-        if (trainingTier != null) {
-            methods = methods.filter(m -> m.getCompileTrainingData().containsKey(trainingTier));
-        }
-        if (hasBeenCompiled != null) {
-            if (hasBeenCompiled) {
-                methods = methods.filter(m -> m.getWhoReferencesMe().parallelStream()
-                        .anyMatch(e -> e.getType().equalsIgnoreCase("NMethod")));
-            } else {
-                methods = methods.filter(m -> m.getWhoReferencesMe().parallelStream()
-                        .noneMatch(e -> e.getType().equalsIgnoreCase("NMethod")));
-            }
-        }
-
-        methods = methods.peek(item -> counter.incrementAndGet());
-        methods = methods.sorted(Comparator.comparing(Element::getKey)
-                .thenComparing(Element::getType));
-        return methods;
+    protected Stream<MethodObject> findMethods(AtomicInteger counter, CommonParameters parameters,
+                                               Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                               Playground playground) {
+        return Information.getMyself().findMethods(counter, parameters, tier, trainingTier, hasBeenCompiled, playground);
     }
 
     @Override
