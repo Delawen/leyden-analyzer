@@ -1,11 +1,3 @@
-info
-info
-info
-info
-info
-info
-info
-info
-info
+help
 info
 exit

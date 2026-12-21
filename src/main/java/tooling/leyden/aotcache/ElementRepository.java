@@ -1,7 +1,6 @@
 package tooling.leyden.aotcache;
 
 import java.util.*;
-import java.util.regex.Pattern;
 
 import io.quarkus.arc.Unremovable;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -12,6 +11,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.hibernate.query.criteria.JpaExpression;
 import org.jspecify.annotations.NonNull;
@@ -348,11 +348,48 @@ public class ElementRepository implements PanacheRepository<Element> {
         return levels;
     }
 
-    public Collection<MethodObject> getMethods(ClassObject classObject) {
+
+    public Long getMethodsCount(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
+        CriteriaQuery<MethodObject> query = getMethodsCriteria(hasNMethods, whichRun, classObject, elementsToUse);
+        return getSession().createQuery(query).getResultCount();
+    }
+
+
+    public List<MethodObject> getMethods(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
+        CriteriaQuery<MethodObject> query = getMethodsCriteria(hasNMethods, whichRun, classObject, elementsToUse);
+        return getSession().createQuery(query).list();
+    }
+
+    private @NonNull CriteriaQuery<MethodObject> getMethodsCriteria(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
         CriteriaBuilder builder = getEntityManager().getCriteriaBuilder();
         CriteriaQuery<MethodObject> query = builder.createQuery(MethodObject.class);
         Root<MethodObject> elementRoot = query.from(MethodObject.class);
-        query = query.where(builder.equal(elementRoot.get("classObject"),  classObject));
-        return getSession().createQuery(query).getResultList();
+        List<Predicate> where = new ArrayList<>();
+
+        if (whichRun != null) {
+            where.add(builder.equal(elementRoot.get("loaded"), whichRun));
+        }
+
+        if (hasNMethods != null) {
+            // Is there any compiled NMethod for this Method?
+            Subquery<Long> subquery = query.subquery(Long.class);
+            Root<NMethodObject> nmethod = subquery.from(NMethodObject.class);
+            Join<NMethodObject, Element> ref = nmethod.join("references");
+            subquery.select(nmethod.<Long>get("dbId"))
+                    .where(builder.equal(ref.get("dbId"), elementRoot.get("dbId")));
+            where.add(hasNMethods ? builder.exists(subquery) : builder.not(builder.exists(subquery)));
+        }
+
+        if (classObject != null) {
+            where.add(builder.equal(elementRoot.get("classObject"), classObject));
+        }
+
+
+        if (elementsToUse != null && elementsToUse != CommonParameters.ElementsToUse.both) {
+            where.add(builder.equal(elementRoot.get("inCache"), elementsToUse == CommonParameters.ElementsToUse.cached));
+        }
+
+        query.select(elementRoot).where(where.toArray(new Predicate[0]));
+        return query;
     }
 }
