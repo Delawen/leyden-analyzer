@@ -368,8 +368,18 @@ class InfoCommand extends BaseCommand {
 
             double methodsWithNMethods = parent.getInformation()
                     .getMethodsCount(true,  null, null, CommonParameters.ElementsToUse.cached);
+
+            params = new CommonParameters();
+            params.setUse(CommonParameters.ElementsToUse.cached);
+            params.setExcludePackageName(new String[] {"sun", "java", "jdk"});
+            double methodsWithNMethodsNotFromJVM = parent.getInformation()
+                    .getMethodsCount(params, null, null, true, Information.getMyself().getPlaygroundObject());
+            params = new CommonParameters();
+            params.setUse(CommonParameters.ElementsToUse.cached);
+            params.setLoaded(WhichRun.production);
+            params.setExcludePackageName(new String[] {"sun", "java", "jdk"});
             double methodsWithNMethodsUsed = parent.getInformation()
-                    .getMethodsCount(true,  Element.WhichRun.Production, null, CommonParameters.ElementsToUse.cached);
+                    .getMethodsCount(params, null, null, true, Information.getMyself().getPlaygroundObject());
             printSubSectionTitle("Methods").println(parent.getTerminal());
             printVerboseTip("You can explore more about methods with the command 'method'.");
             printPercentage(prefix, "Methods without NMethods", methodsSize, percentFormat,
@@ -378,11 +388,13 @@ class InfoCommand extends BaseCommand {
             printPercentage(prefix, "Methods with NMethods", methodsSize, percentFormat,
                     greenFormat, methodsWithNMethods , " of total cached methods");
             printVerboseInfo("These are methods that were not hot enough during training to be compiled but are cached anyway.");
-            printPercentage(prefix + "  ", "Used in production", methodsWithNMethods, percentFormat,
-                    greenFormat, methodsWithNMethodsUsed, " of total methods with nmethods");
-            printPercentage(prefix + "  ", "Not used in production", methodsWithNMethods, percentFormat,
-                    redFormat,methodsWithNMethods - methodsWithNMethodsUsed , " of total methods with nmethods");
+            printPercentage(prefix + "  ", "Used in production", methodsWithNMethodsNotFromJVM, percentFormat,
+                    greenFormat, methodsWithNMethodsUsed, " of total methods not from the JVM with nmethods");
+            printPercentage(prefix + "  ", "Not used in production", methodsWithNMethodsNotFromJVM, percentFormat,
+                    redFormat,methodsWithNMethodsNotFromJVM - methodsWithNMethodsUsed , " of total methods not from the JVM with nmethods");
             (new AttributedString(prefix + "Note that the usage information comes from JFR and may be missing methods called during production.",
+                    infoFormat)).println(parent.getTerminal());
+            (new AttributedString(prefix + "Note that the usage information comes from JFR and does not consider JDK classes and methods.",
                     infoFormat)).println(parent.getTerminal());
 
             (new AttributedString(prefix + " > NMethods: ", AttributedStyle.DEFAULT)).println(parent.getTerminal());
