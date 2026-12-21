@@ -226,6 +226,14 @@ public class Information {
             return res.get();
         });
     }
+    public Future<Long> getFutureCount(CommonParameters parameters, Playground playground) {
+        return executorService.submit(() -> {
+            AtomicReference<Long> res = new AtomicReference<>();
+            io.quarkus.narayana.jta.QuarkusTransaction.requiringNew()
+                    .run(() -> res.set(countElements(parameters, playground)));
+            return res.get();
+        });
+    }
 
     public Stream<Element> getElements(CommonParameters parameters) {
         return getElements(parameters, Information.getMyself().getPlaygroundObject());
@@ -233,6 +241,10 @@ public class Information {
 
     public Stream<Element> getElements(CommonParameters parameters, Playground playground) {
         return elementRepository().findByParameters(parameters, playground).stream();
+    }
+
+    public Long countElements(CommonParameters parameters, Playground playground) {
+        return elementRepository().countByParameters(parameters, playground);
     }
 
     public static Stream<Element> filterByParams(String[] packageName,

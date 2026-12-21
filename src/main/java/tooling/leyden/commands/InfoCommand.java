@@ -84,124 +84,129 @@ class InfoCommand extends BaseCommand {
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setLoaded(WhichRun.production);
         params.setTypes(new String[] { "Class" });
-        var futureClassCachedAndUsed = parent.getInformation().getFutureElements(params);
+        var futureClassCachedAndUsed = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setLoaded(WhichRun.both);
         params.setTypes(new String[] { "Class" });
-        var futureClassCachedAndUsed2 = parent.getInformation().getFutureElements(params);
+        var futureClassCachedAndUsed2 = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Class" });
         params.setLoaded(WhichRun.production);
         params.setUse(CommonParameters.ElementsToUse.notCached);
-        var futureClassesNotCachedAndUsed = parent.getInformation().getFutureElements(params);
+        var futureClassesNotCachedAndUsed = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Class" });
         params.setLoaded(WhichRun.training);
         params.setUse(CommonParameters.ElementsToUse.cached);
-        var futureClassesCachedAndNotUsed = parent.getInformation().getFutureElements(params);
+        var futureClassesCachedAndNotUsed = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Class" });
         params.setLoaded(WhichRun.production);
         params.setUse(CommonParameters.ElementsToUse.notCached);
         params.setLambdas(false);
-        var futureExtLambdas = parent.getInformation().getFutureElements(params);
+        var futureExtLambdas = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Class" });
         params.setLoaded(WhichRun.production);
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setLambdas(false);
-        var futureLambdas = parent.getInformation().getFutureElements(params);
+        var futureLambdas = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Class" });
         params.setLoaded(WhichRun.both);
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setLambdas(false);
-        var futureLambdas2 = parent.getInformation().getFutureElements(params);
+        var futureLambdas2 = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setLoaded(WhichRun.training);
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "Class" });
-        var futureClassesCachedNotUsed = parent.getInformation().getFutureElements(params);
+        var futureClassesCachedNotUsed = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Object" });
         params.setUse(CommonParameters.ElementsToUse.cached);
-        var futureObjectCount = parent.getInformation().getFutureElements(params);
+        var futureObjectCount = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Object" });
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setShowAOTInited(true);
-        var futureAotInited = parent.getInformation().getFutureElements(params);
+        var futureAotInited = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Object" });
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setShowAOTInited(null);
         params.setInstanceOf("java.lang.Class");
-        var futureClassInstances = parent.getInformation().getFutureElements(params);
+        var futureClassInstances = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setTypes(new String[] { "Object" });
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setShowAOTInited(null);
         params.setInstanceOf("java.lang.String");
-        var futureStringInstances = parent.getInformation().getFutureElements(params);
+        var futureStringInstances = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "KlassTrainingData" });
-        var futureKlassTrainingData = parent.getInformation().getFutureElements(params);
+        var futureKlassTrainingData = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "MethodCounters" });
-        var futureMethodCounters = parent.getInformation().getFutureElements(params);
+        var futureMethodCounters = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "MethodData" });
-        var futureMethodData = parent.getInformation().getFutureElements(params);
+        var futureMethodData = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "MethodTrainingData" });
-        var futureMethodTrainingData = parent.getInformation().getFutureElements(params);
+        var futureMethodTrainingData = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         //code cache
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "NMethod" });
         var futureNMethod = parent.getInformation().getFutureElements(params);
-        var futureNMethodCount = parent.getInformation().getFutureElements(params);
+        var futureNMethodCount = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
+
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "StubGenBlob" });
-        var futureStubGenBlob = parent.getInformation().getFutureElements(params);
+        var futureStubGenBlob = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
+
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "SharedBlob" });
-        var futureSharedBlob = parent.getInformation().getFutureElements(params);
+        var futureSharedBlob = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
+
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "Adapter" });
-        var futureAdapter = parent.getInformation().getFutureElements(params);
+        var futureAdapter = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
+
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "C1Blob" });
-        var futureC1Blob = parent.getInformation().getFutureElements(params);
+        var futureC1Blob = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
+
         params = new CommonParameters();
         params.setUse(CommonParameters.ElementsToUse.cached);
         params.setTypes(new String[] { "C2Blob" });
-        var futureC2Blob = parent.getInformation().getFutureElements(params);
+        var futureC2Blob = parent.getInformation().getFutureCount(params, Information.getMyself().getPlaygroundObject());
 
         double methodsSize = parent.getInformation().getMethodsCount(null, null, null, CommonParameters.ElementsToUse.cached);
 
@@ -343,14 +348,11 @@ class InfoCommand extends BaseCommand {
         printVerboseTip("This section is only available on newer versions of the JDK.");
         if (nmethods > 0) {
             Map<Integer, Integer> compilationLevels = new HashMap<>();
-            try {
-                getFutureElementStream(futureNMethod).forEach(e -> {
-                    int compilationLevel = ((NMethodObject) e).getCompilationLevel();
-                    compilationLevels.putIfAbsent(compilationLevel, 0);
-                    compilationLevels.replace(compilationLevel, compilationLevels.get(compilationLevel) + 1);
-                });
-            } catch (Exception e) {
-            }
+            getFutureElementStream(futureNMethod).forEach(e -> {
+                int compilationLevel = ((NMethodObject) e).getCompilationLevel();
+                compilationLevels.putIfAbsent(compilationLevel, 0);
+                compilationLevels.replace(compilationLevel, compilationLevels.get(compilationLevel) + 1);
+            });
             printSectionTitle("Code Cache").println(parent.getTerminal());
             prefix = "  ";
             (new AttributedString(prefix + "> Adapters: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
@@ -396,9 +398,9 @@ class InfoCommand extends BaseCommand {
         }
     }
 
-    private static Stream<Element> getFutureElementStream(Future<Stream<Element>> futureMethodsWithNMethods)  {
+    private static Stream<Element> getFutureElementStream(Future<Stream<Element>> future)  {
         try {
-            return futureMethodsWithNMethods.get();
+            return future.get();
         } catch (Exception e) {
             return Stream.empty();
         }
@@ -412,11 +414,19 @@ class InfoCommand extends BaseCommand {
         return (new AttributedString("  > " + title + ":", blueFormat));
     }
 
-    private static double getFutureDouble(Future<Stream<Element>> future) {
-        return (double) getFutureElementStream(future).count();
+    private static double getFutureDouble(Future<Long> future) {
+        try {
+            return future.get();
+        } catch (Exception e) {
+            return -1d;
+        }
     }
-    private static long getFutureLong(Future<Stream<Element>> future) {
-        return getFutureElementStream(future).count();
+    private static long getFutureLong(Future<Long> future) {
+        try {
+            return future.get();
+        } catch (Exception e) {
+            return -1l;
+        }
     }
 
     private void printVerboseInfo(String info) {
