@@ -207,7 +207,7 @@ public class ElementRepository implements PanacheRepository<Element> {
         }
 
         if (parameters.getReferencing() != null) {
-            Join<Element, Element> ref = cb.treat(e, ReferencingElement.class).join("references");
+            Join<ReferencingElement, Element> ref = cb.treat(e, ReferencingElement.class).join("references");
             where.add(cb.equal(ref.get("key"), parameters.getReferencing()));
         }
 
@@ -237,8 +237,8 @@ public class ElementRepository implements PanacheRepository<Element> {
         }
         return cb.or(
                 cb.and(cb.equal(e.type(), ClassObject.class), cb.like(cb.treat(e, ClassObject.class).get("packageName"), pn)),
-                cb.and(cb.equal(e.type(), MethodObject.class), cb.like(cb.treat(e, MethodObject.class).<MethodObject, ClassObject>join("classObject", JoinType.LEFT).get("packageName"), pn)),
-                cb.and(cb.equal(e.type(), InstanceObject.class), cb.like(cb.treat(e, InstanceObject.class).<InstanceObject, ClassObject>join("instanceOf", JoinType.LEFT).get("packageName"), pn)));
+                cb.and(cb.equal(e.type(), MethodObject.class), cb.like(cb.treat(e, MethodObject.class).<ClassObject>join("classObject", JoinType.LEFT).get("packageName"), pn)),
+                cb.and(cb.equal(e.type(), InstanceObject.class), cb.like(cb.treat(e, InstanceObject.class).<ClassObject>join("instanceOf", JoinType.LEFT).get("packageName"), pn)));
     }
 
     public void addRelationship(Long ref, Long e) {
@@ -430,7 +430,7 @@ public class ElementRepository implements PanacheRepository<Element> {
         if (trainingTier != null) {
             // The method has compile training data for this tier
             var compileTrainingData = cb.treat(e, MethodObject.class)
-                    .<MethodObject, Integer, Long>joinMap("compileTrainingDataIds");
+                    .<Integer, Long>joinMap("compileTrainingDataIds");
             where.add(cb.equal(compileTrainingData.key(), trainingTier));
         }
         if (hasBeenCompiled != null) {
