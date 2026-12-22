@@ -12,6 +12,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.MapJoin;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
@@ -365,6 +366,23 @@ public class ElementRepository implements PanacheRepository<Element> {
     }
 
 
+    /** Number of cached methods with compile training data, grouped by compilation level. */
+    public @NonNull Map<Integer, Long> getCachedCompileTrainingLevels() {
+        CriteriaBuilder cb = getEntityManager().getCriteriaBuilder();
+        CriteriaQuery<Tuple> query = cb.createTupleQuery();
+        Root<MethodObject> root = query.from(MethodObject.class);
+        MapJoin<MethodObject, Integer, Long> training = root.joinMap("compileTrainingDataIds");
+        query.multiselect(training.key(), cb.count(root))
+                .where(cb.isTrue(root.get("inCache")))
+                .groupBy(training.key());
+
+        var levels = new HashMap<Integer, Long>();
+        for (Tuple row : getEntityManager().createQuery(query).getResultList()) {
+            levels.put(row.get(0, Integer.class), row.get(1, Long.class));
+        }
+        return levels;
+    }
+
     public Long getMethodsCount(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
         CriteriaQuery<MethodObject> query = getMethodsCriteria(hasNMethods, whichRun, classObject, elementsToUse);
         return getSession().createQuery(query).getResultCount();
@@ -410,9 +428,28 @@ public class ElementRepository implements PanacheRepository<Element> {
     }
 
 
+    public Long getMethodsCount(CommonParameters parameters,
+                                Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
+                                Playground playground) {
+        var query = findMethodsQuery(parameters, tier, trainingTier, hasBeenCompiled, playground);
+        return getSession().createQuery(query).getResultCount();
+    }
+
+
     public Stream<MethodObject> findMethods(AtomicInteger counter, CommonParameters parameters,
                                             Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
                                             Playground playground) {
+        var query = findMethodsQuery(parameters, tier, trainingTier, hasBeenCompiled, playground);
+        Stream<MethodObject> methods = getSession().createQuery(query).stream()
+                .map(m -> (MethodObject) m);
+
+        methods = methods.peek(item -> counter.incrementAndGet());
+        methods = methods.sorted(Comparator.comparing(Element::getKey)
+                .thenComparing(Element::getType));
+        return methods;
+    }
+
+    private @NonNull CriteriaQuery<Element> findMethodsQuery(CommonParameters parameters, Integer tier, Integer trainingTier, Boolean hasBeenCompiled, Playground playground) {
         parameters.setTypes(new String[]{"Method"});
         var query = createQuery(parameters, playground);
 
@@ -438,13 +475,7 @@ public class ElementRepository implements PanacheRepository<Element> {
             where.add(hasBeenCompiled ? compiled : cb.not(compiled));
         }
         query.where(where.toArray(new Predicate[0]));
-        Stream<MethodObject> methods = getSession().createQuery(query).stream()
-                .map(m -> (MethodObject) m);
-
-        methods = methods.peek(item -> counter.incrementAndGet());
-        methods = methods.sorted(Comparator.comparing(Element::getKey)
-                .thenComparing(Element::getType));
-        return methods;
+        return query;
     }
 
     private Subquery<Long> nmethodsReferencingMethod(CriteriaQuery<?> query, HibernateCriteriaBuilder cb,
