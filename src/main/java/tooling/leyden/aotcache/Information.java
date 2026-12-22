@@ -579,6 +579,10 @@ public class Information {
         return elementRepository().getCompiledLevels(playground);
     }
 
+    public @NonNull Map<Integer, Long> getCompiledTrainingLevelsForCachedMethods() {
+        return elementRepository().getCachedCompileTrainingLevels();
+    }
+
     public List<MethodObject> getMethods(Boolean hasNMethods, Element.WhichRun whichRun, ClassObject classObject, CommonParameters.ElementsToUse elementsToUse) {
         return elementRepository().getMethods(hasNMethods, whichRun, classObject, elementsToUse);
     }
@@ -596,7 +600,8 @@ public class Information {
     public Long getMethodsCount(CommonParameters parameters,
                                             Integer tier, Integer trainingTier, Boolean hasBeenCompiled,
                                             Playground playground) {
-        return elementRepository().findMethods(new AtomicInteger(), parameters, tier, trainingTier, hasBeenCompiled, playground).count();
+
+        return elementRepository().getMethodsCount(parameters, tier, trainingTier, hasBeenCompiled, playground);
     }
 
 
