@@ -444,6 +444,7 @@ class InfoCommand extends BaseCommand {
     private void printVerboseInfo(AttributedStringBuilder str, String info) {
         if (verbose) {
             str.append(new AttributedString("  ℹ\uFE0F   " + info, infoFormat));
+            str.append(AttributedString.NEWLINE);
         }
     }
 

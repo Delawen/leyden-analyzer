@@ -37950,4 +37950,74 @@
 0x0000000800793e78: @@ ConstantPoolCache 64 java.lang.ThreadGroup
 0x0000000800795348: @@ ConstantPoolCache 64 java.lang.BaseVirtualThread
 0x0000000800795860: @@ ConstantPoolCache 64 java.lang.VirtualThread
+                                                                                                                                                                                                                      0x000000026c88f330: @@ Object (0x3d911e66) java.lang.Class Ljava/util/ImmutableCollections$Access$1; (aot-inited)
+                                                                                                                                                                                                                      - klass: 'java/lang/Class' 0x0000000800141c00
+                                                                                                                                                                                                                      - fields (15 words):
+                                                                                                                                                                                                                      - injected 'klass' (fields 0x00000010) 'J' @8  34362745856 (0x00000008002de400)
+                                                                                                                                                                                                                      - injected 'array_klass' (fields 0x00000010) 'J' @16  0 (0x0000000000000000)
+                                                                                                                                                                                                                      - private volatile transient 'classRedefinedCount' (fields 0x00000000) 'I' @24  0 (0x00000000)
+                                                                                                                                                                                                                      - injected 'oop_size' (fields 0x00000010) 'I' @28  15 (0x0000000f)
+                                                                                                                                                                                                                      - injected 'static_oop_field_count' (fields 0x00000010) 'I' @32  0 (0x00000000)
+                                                                                                                                                                                                                      - private final transient 'modifiers' (fields 0x00000000) 'C' @36    0 (0x0000)
+                                                                                                                                                                                                                      - private final transient 'classFileAccessFlags' (fields 0x00000000) 'C' @38    32 (0x0020)
+                                                                                                                                                                                                                      - private final transient 'primitive' (fields 0x00000000) 'Z' @40  false (0x00)
+                                                                                                                                                                                                                      - private volatile transient 'cachedConstructor' (fields 0x00000020) 'Ljava/lang/reflect/Constructor;' @44 null
+                                                                                                                                                                                                                      - private transient 'name' (fields 0x00000000) 'Ljava/lang/String;' @48 null
+                                                                                                                                                                                                                      - private transient 'module' (fields 0x00000040) 'Ljava/lang/Module;' @52 0x000000026c858090 (0x3d90b012) java.lang.Module
+                                                                                                                                                                                                                      - private final 'classLoader' (fields 0x00000000) 'Ljava/lang/ClassLoader;' @56 null
+                                                                                                                                                                                                                      - private transient 'classData' (fields 0x00000000) 'Ljava/lang/Object;' @60 null
+                                                                                                                                                                                                                      - private transient 'signers' (fields 0x00000000) '[Ljava/lang/Object;' @64 null
+                                                                                                                                                                                                                      - private transient 'packageName' (fields 0x00000000) 'Ljava/lang/String;' @68 null
+                                                                                                                                                                                                                      - private final transient 'componentType' (fields 0x00000020) 'Ljava/lang/Class;' @72 null
+                                                                                                                                                                                                                      - private final transient 'protectionDomain' (fields 0x00000000) 'Ljava/security/ProtectionDomain;' @76 null
+                                                                                                                                                                                                                      - private volatile transient 'reflectionData' (fields 0x00000020) 'Ljava/lang/ref/SoftReference;' @80 null
+                                                                                                                                                                                                                      - private volatile transient 'genericInfo' (fields 0x00000000) 'Lsun/reflect/generics/repository/ClassRepository;' @84 null
+                                                                                                                                                                                                                      - private volatile transient 'enumConstants' (fields 0x00000020) '[Ljava/lang/Object;' @88 null
+                                                                                                                                                                                                                      - private volatile transient 'enumConstantDirectory' (fields 0x00000020) 'Ljava/util/Map;' @92 null
+                                                                                                                                                                                                                      - private volatile transient 'annotationData' (fields 0x00000000) 'Ljava/lang/Class$AnnotationData;' @96 null
+                                                                                                                                                                                                                      - private volatile transient 'annotationType' (fields 0x00000000) 'Lsun/reflect/annotation/AnnotationType;' @100 null
+                                                                                                                                                                                                                      - transient 'classValueMap' (fields 0x00000000) 'Ljava/lang/ClassValue$ClassValueMap;' @104 null
+                                                                                                                                                                                                                      - injected 'source_file' (fields 0x00000010) 'Ljava/lang/Object;' @108 null
+                                                                                                                                                                                                                      - injected '<init_lock>' (fields 0x00000010) 'Ljava/lang/Object;' @112 0x000000026c8f9fd0 (0x3d91f3fa) [I length: 0
+                                                                                                                                                                                                                        - signature:  Ljava/util/ImmutableCollections$Access$1; (aot-inited)
+                                                                                                                                                                                                                        - resolved_references: null- ---- static fields (0):
+                                                                                                                                                                                                                        0x000000026c88f330:   f4684001 00141fc4 002de400 00000008 00000000 00000000 00000000 0000000f   .@h.......-.....................
+                                                                                                                                                                                                                        0x000000026c88f350:   00000000 00200000 00000000 00000000 00000000 3d90b012 00000000 00000000   ...... ................=........
+                                                                                                                                                                                                                        0x000000026c88f370:   00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000   ................................
+                                                                                                                                                                                                                        0x000000026c88f390:   00000000 00000000 00000000 00000000 3d91f3fa 00000000                     ...................=....
+0x000000026c88f330: @@ Object (0x3d911e66) java.lang.Class Ljava/util/ImmutableCollections$Access$1; (aot-inited)
+ - klass: 'java/lang/Class' 0x0000000800141c00
+ - fields (15 words):
+   - injected 'klass' (fields 0x00000010) 'J' @8  34362745856 (0x00000008002de400)
+   - injected 'array_klass' (fields 0x00000010) 'J' @16  0 (0x0000000000000000)
+   - private volatile transient 'classRedefinedCount' (fields 0x00000000) 'I' @24  0 (0x00000000)
+   - injected 'oop_size' (fields 0x00000010) 'I' @28  15 (0x0000000f)
+   - injected 'static_oop_field_count' (fields 0x00000010) 'I' @32  0 (0x00000000)
+   - private final transient 'modifiers' (fields 0x00000000) 'C' @36    0 (0x0000)
+   - private final transient 'classFileAccessFlags' (fields 0x00000000) 'C' @38    32 (0x0020)
+   - private final transient 'primitive' (fields 0x00000000) 'Z' @40  false (0x00)
+   - private volatile transient 'cachedConstructor' (fields 0x00000020) 'Ljava/lang/reflect/Constructor;' @44 null
+   - private transient 'name' (fields 0x00000000) 'Ljava/lang/String;' @48 null
+   - private transient 'module' (fields 0x00000040) 'Ljava/lang/Module;' @52 0x000000026c858090 (0x3d90b012) java.lang.Module
+   - private final 'classLoader' (fields 0x00000000) 'Ljava/lang/ClassLoader;' @56 null
+   - private transient 'classData' (fields 0x00000000) 'Ljava/lang/Object;' @60 null
+   - private transient 'signers' (fields 0x00000000) '[Ljava/lang/Object;' @64 null
+   - private transient 'packageName' (fields 0x00000000) 'Ljava/lang/String;' @68 null
+   - private final transient 'componentType' (fields 0x00000020) 'Ljava/lang/Class;' @72 null
+   - private final transient 'protectionDomain' (fields 0x00000000) 'Ljava/security/ProtectionDomain;' @76 null
+   - private volatile transient 'reflectionData' (fields 0x00000020) 'Ljava/lang/ref/SoftReference;' @80 null
+   - private volatile transient 'genericInfo' (fields 0x00000000) 'Lsun/reflect/generics/repository/ClassRepository;' @84 null
+   - private volatile transient 'enumConstants' (fields 0x00000020) '[Ljava/lang/Object;' @88 null
+   - private volatile transient 'enumConstantDirectory' (fields 0x00000020) 'Ljava/util/Map;' @92 null
+   - private volatile transient 'annotationData' (fields 0x00000000) 'Ljava/lang/Class$AnnotationData;' @96 null
+   - private volatile transient 'annotationType' (fields 0x00000000) 'Lsun/reflect/annotation/AnnotationType;' @100 null
+   - transient 'classValueMap' (fields 0x00000000) 'Ljava/lang/ClassValue$ClassValueMap;' @104 null
+   - injected 'source_file' (fields 0x00000010) 'Ljava/lang/Object;' @108 null
+   - injected '<init_lock>' (fields 0x00000010) 'Ljava/lang/Object;' @112 0x000000026c8f9fd0 (0x3d91f3fa) [I length: 0
+ - signature:  Ljava/util/ImmutableCollections$Access$1; (aot-inited)
+ - resolved_references: null- ---- static fields (0):
+0x000000026c88f330:   f4684001 00141fc4 002de400 00000008 00000000 00000000 00000000 0000000f   .@h.......-.....................
+0x000000026c88f350:   00000000 00200000 00000000 00000000 00000000 3d90b012 00000000 00000000   ...... ................=........
+0x000000026c88f370:   00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000   ................................
+0x000000026c88f390:   00000000 00000000 00000000 00000000 3d91f3fa 00000000                     ...................=....
 
