@@ -6,6 +6,7 @@ import java.util.concurrent.Future;
 import java.util.stream.Stream;
 
 import org.jline.utils.AttributedString;
+import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
 
 import picocli.CommandLine;
@@ -42,21 +43,12 @@ class InfoCommand extends BaseCommand {
     private final AttributedStyle tipFormat = AttributedStyle.DEFAULT.foreground(AttributedStyle.YELLOW);
 
     public void execution() {
-        if (shouldShow(InfoCommandTypes.Types.Configuration.name()))
-            print(InfoCommandTypes.Types.Configuration.name(), parent.getInformation().getConfiguration());
         if (shouldShow(InfoCommandTypes.Types.Summary.name())) {
-            printSummary();
+            printSummary().println(parent.getTerminal());
         }
         if (shouldShow(InfoCommandTypes.Types.Count.name())) {
-            count();
+            count().println(parent.getTerminal());
         }
-    }
-
-    public void count() {
-        Map<String, Long> counts = parent.getInformation().getDetailedCount(Information.getMyself().getPlaygroundObject());
-        counts.entrySet().stream().sorted(Map.Entry.comparingByKey())
-                .forEach(entry -> parent.getOut()
-                        .println(String.format("%1$25s", entry.getKey()) + " => " + entry.getValue()));
     }
 
     private boolean shouldShow(String s) {
@@ -64,17 +56,17 @@ class InfoCommand extends BaseCommand {
                 || Arrays.asList(this.whatToShow).contains(s);
     }
 
-    private void print(String title, List<Configuration> configuration) {
-        parent.getOut().println('\n' + title + ": ");
-        parent.getOut().println("  _________");
-        for (Configuration config : configuration) {
-            parent.getOut().println("  | " + config.getKey() + " -> " + config.getValue());
-        }
-        parent.getOut().println("  |________");
+    public AttributedString count() {
+        AttributedStringBuilder str = new AttributedStringBuilder();
+        Map<String, Long> counts = parent.getInformation().getDetailedCount(Information.getMyself().getPlaygroundObject());
+        counts.entrySet().stream().sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> str.append(String.format("%1$25s", entry.getKey()) + " => " + entry.getValue()));
+        return str.toAttributedString();
     }
 
-    protected void printSummary() {
+    protected AttributedString printSummary() {
 
+        AttributedStringBuilder str = new AttributedStringBuilder();
         //Some formatting output utilities
         final var percentFormat = NumberFormat.getPercentInstance();
         percentFormat.setMaximumFractionDigits(2);
@@ -211,128 +203,132 @@ class InfoCommand extends BaseCommand {
 
         double methodsSize = parent.getInformation().getMethodsCount(null, null, null, CommonParameters.ElementsToUse.cached);
 
-        printSectionTitle("Production Run").println(parent.getTerminal());
-        printVerboseInfo("This section reflects how the production run performed.");
+        str.append(printSectionTitle("Production Run"));
+        printVerboseInfo(str, "This section reflects how the production run performed.");
         double classesCachedAndUsed = getFutureDouble(futureClassCachedAndUsed) + getFutureDouble(futureClassCachedAndUsed2);
         double classesNotCachedAndUsed = getFutureDouble(futureClassesNotCachedAndUsed);
         double classesCachedAndNotUsed = getFutureDouble(futureClassesCachedAndNotUsed);
         double classesCached = classesCachedAndUsed + classesCachedAndNotUsed;
         if (classesNotCachedAndUsed + classesCachedAndUsed <= 0) {
-            (new AttributedString(
-                    "Production run information is missing.", redFormat)).println(parent.getTerminal());
-            printVerboseTip("Please, load a log that represents a production run using the AOT Cache.");
-            printVerboseTip("To create the log, you should at least use the following tags: " +
+            str.append(new AttributedString("Production run information is missing.", redFormat));
+            str.append(AttributedString.NEWLINE);
+            printVerboseTip(str, "Please, load a log that represents a production run using the AOT Cache.");
+            printVerboseTip(str, "To create the log, you should at least use the following tags: " +
                     "-Xlog:class+load=info,aot+resolve*=trace,aot+codecache+exit=debug,aot=warning:file=./.....aot.log:level,tags");
         } else {
-            printSubSectionTitle("Classes").println(parent.getTerminal());
-            printVerboseInfo("Classes loaded and used during production run.");
+            str.append(subSectionTitle("Classes"));
+            printVerboseInfo(str, "Classes loaded and used during production run.");
             var prefix = "    ";
-            printPercentage(prefix, "Cached", classesCachedAndUsed + classesNotCachedAndUsed, percentFormat,
+            printPercentage(str, prefix, "Cached", classesCachedAndUsed + classesNotCachedAndUsed, percentFormat,
                     greenFormat, classesCachedAndUsed, " of classes used");
-            printVerboseInfo("Cached classes are the ones that were loaded from the AOT Cache. " +
+            printVerboseInfo(str, "Cached classes are the ones that were loaded from the AOT Cache. " +
                     "The higher the percentage here, the better.");
-            printPercentage(prefix, "Not Cached", classesCachedAndUsed + classesNotCachedAndUsed, percentFormat,
+            printPercentage(str, prefix, "Not Cached", classesCachedAndUsed + classesNotCachedAndUsed, percentFormat,
                     redFormat, classesNotCachedAndUsed, " of classes used");
-            printVerboseInfo("Classes that were used during production that were not loaded from the AOT Cache. ");
-            printVerboseTip("You can find them with the command 'ls --loaded=production --use=notCached'. ");
+            printVerboseInfo(str, "Classes that were used during production that were not loaded from the AOT Cache. ");
+            printVerboseTip(str, "You can find them with the command 'ls --loaded=production --use=notCached'. ");
 
             var lambdasCached = classesCachedAndUsed - (getFutureDouble(futureLambdas) + getFutureDouble(futureLambdas2));
             var lambdasNotCached = classesNotCachedAndUsed - getFutureDouble(futureExtLambdas);
-            printSubSectionTitle("Lambda Methods").println(parent.getTerminal());
-            printVerboseInfo("How many lambda methods your production run used.");
-            printVerboseInfo("Each lambda method is represented on the JVM with an inner class.");
-            printPercentage(prefix, "Cached", lambdasCached + lambdasNotCached, percentFormat, greenFormat, lambdasCached, " of total lambdas");
-            printVerboseInfo("Cached lambda methods are the ones that were loaded from the AOT Cache. " +
+            str.append(subSectionTitle("Lambda Methods"));
+            printVerboseInfo(str, "How many lambda methods your production run used.");
+            printVerboseInfo(str, "Each lambda method is represented on the JVM with an inner class.");
+            printPercentage(str, prefix, "Cached", lambdasCached + lambdasNotCached, percentFormat, greenFormat, lambdasCached, " of total lambdas");
+            printVerboseInfo(str, "Cached lambda methods are the ones that were loaded from the AOT Cache. " +
                     "The higher the percentage here, the better.");
-            printPercentage(prefix, "Not Cached", lambdasCached + lambdasNotCached, percentFormat, redFormat, lambdasNotCached, " of total lambdas");
-            printVerboseInfo("Lambda methods used in production but not cached. Sometimes there are issues storing " +
+            printPercentage(str, prefix, "Not Cached", lambdasCached + lambdasNotCached, percentFormat, redFormat, lambdasNotCached, " of total lambdas");
+            printVerboseInfo(str, "Lambda methods used in production but not cached. Sometimes there are issues storing " +
                     "specific classes and methods. Check for warnings with the warning command.");
         }
 
-        printSectionTitle("AOT Cache").println(parent.getTerminal());
-        printVerboseInfo("Information on this section reflects what is inside the AOT Cache and how did the training " +
+        str.append(printSectionTitle("AOT Cache"));
+        printVerboseInfo(str, "Information on this section reflects what is inside the AOT Cache and how did the training " +
                 "run perform.");
 
         if (classesNotCachedAndUsed + classesCachedAndUsed + classesCachedAndNotUsed <= 0) {
-            (new AttributedString("Classes information is missing.", redFormat))
-                    .println(parent.getTerminal());
+            str.append(new AttributedString("Classes information is missing.", redFormat));
+            str.append(AttributedString.NEWLINE);
             printVerboseTip(
-                    "Please, load an aot map file generated with -Xlog:aot+map=trace,aot+map+oops=trace:file=[...]aot.map:none:filesize=0 .");
+                    str, "Please, load an aot map file generated with -Xlog:aot+map=trace,aot+map+oops=trace:file=[...]aot.map:none:filesize=0 .");
         } else {
-            printSubSectionTitle("Metadata").println(parent.getTerminal());
+            str.append(subSectionTitle("Metadata"));
             var prefix = "    ";
             printVerboseInfo(
-                    "This is the information derived from the bytecode about classes, methods, and their relationships.");
-            printVerboseInfo("It could be those classes and methods were used, or just referenced from, during training run.");
-            (new AttributedString(prefix + " > Classes: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString(intFormat.format(classesCached), greenFormat)).println(parent.getTerminal());
-            printVerboseInfo("These are classes that were loaded during training run and stored on the AOT cache.");
-            printVerboseTip("You can find them with the command 'ls --use=cached -t=Class'. ");
-            printPercentage(prefix + "  ", "Cached and not used", classesCached,
+                    str, "This is the information derived from the bytecode about classes, methods, and their relationships.");
+            printVerboseInfo(str, "It could be those classes and methods were used, or just referenced from, during training run.");
+            str.append(new AttributedString(prefix + " > Classes: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString(intFormat.format(classesCached), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            printVerboseInfo(str, "These are classes that were loaded during training run and stored on the AOT cache.");
+            printVerboseTip(str, "You can find them with the command 'ls --use=cached -t=Class'. ");
+            printPercentage(str, prefix + "  ", "Cached and not used", classesCached,
                     percentFormat, redFormat, classesCachedAndNotUsed, " of total classes cached");
-            printVerboseInfo("These are classes that were used during training and stored on the AOT cache, but " +
+            printVerboseInfo(str, "These are classes that were used during training and stored on the AOT cache, but " +
                     "the production run didn't use them. They probably shouldn't have been stored. Check your " +
                     "training and look for testing classes or classes that don't belong to production configuration.");
-            printVerboseTip("You can find them with the command 'ls --loaded=training --use=cached'. ");
-            printPercentage(prefix + "  ", "KlassTrainingData", classesCached,
+            printVerboseTip(str, "You can find them with the command 'ls --loaded=training --use=cached'. ");
+            printPercentage(str, prefix + "  ", "KlassTrainingData", classesCached,
                     percentFormat, greenFormat, getFutureDouble(futureKlassTrainingData), " of total classes cached");
-            printVerboseInfo("This reflects how many classes have been trained.");
+            printVerboseInfo(str, "This reflects how many classes have been trained.");
 
             var methodCounters = getFutureDouble(futureMethodCounters);
-            (new AttributedString(prefix + " > Methods: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString(intFormat.format(methodsSize), greenFormat)).println(parent.getTerminal());
-            printVerboseInfo("Methods whose metadata has been stored on the Cache.");
+            str.append(new AttributedString(prefix + " > Methods: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString(intFormat.format(methodsSize), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            printVerboseInfo(str, "Methods whose metadata has been stored on the Cache.");
             prefix = "      ";
-            printPercentage(prefix, "MethodCounters", methodsSize, percentFormat, greenFormat,
+            printPercentage(str, prefix, "MethodCounters", methodsSize, percentFormat, greenFormat,
                     methodCounters, " of total methods cached");
-            printVerboseInfo("How many of those methods were run a significant amount of times.");
-            printPercentage(prefix, "MethodData", methodsSize, percentFormat, greenFormat,
+            printVerboseInfo(str, "How many of those methods were run a significant amount of times.");
+            printPercentage(str, prefix, "MethodData", methodsSize, percentFormat, greenFormat,
                     getFutureDouble(futureMethodData), " of total methods cached");
-            printPercentage(prefix, "MethodTrainingData", methodsSize, percentFormat, greenFormat,
+            printPercentage(str, prefix, "MethodTrainingData", methodsSize, percentFormat, greenFormat,
                     getFutureDouble(futureMethodTrainingData), " of total methods cached");
-            printVerboseInfo("MethodData and MethodTrainingData shows how many of those methods were profiled " +
+            printVerboseInfo(str, "MethodData and MethodTrainingData shows how many of those methods were profiled " +
                     "and to what extent.");
 
 
-            printSubSectionTitle("Objects").println(parent.getTerminal());
+            str.append(subSectionTitle("Objects"));
+            str.append(AttributedString.NEWLINE);
             prefix = "    ";
-            (new AttributedString(prefix + " -> Total: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+            str.append(new AttributedString(prefix + " -> Total: ", AttributedStyle.DEFAULT));
             var objectCount = getFutureDouble(futureObjectCount);
-            (new AttributedString(intFormat.format(objectCount), greenFormat)).println(parent.getTerminal());
-            printVerboseInfo("Objects are instances from classes that we were able to store on the AOT Cache.");
-            printVerboseTip("You can find them with the command 'ls -t=Object'. ");
+            str.append(new AttributedString(intFormat.format(objectCount), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            printVerboseInfo(str, "Objects are instances from classes that we were able to store on the AOT Cache.");
+            printVerboseTip(str, "You can find them with the command 'ls -t=Object'. ");
             if (objectCount > 0) {
-                printPercentage(prefix, "AOT-inited", objectCount, percentFormat, greenFormat,
+                printPercentage(str, prefix, "AOT-inited", objectCount, percentFormat, greenFormat,
                         getFutureDouble(futureAotInited), " of total objects cached");
-                printVerboseInfo("Instances that are already cl-inited, like setting up static fields.");
-                printVerboseTip("You can find them with the command 'ls --showAOTInited=true -t=Object'. ");
-                printPercentage(prefix, "java.lang.Class instances", objectCount, percentFormat, greenFormat,
+                printVerboseInfo(str, "Instances that are already cl-inited, like setting up static fields.");
+                printVerboseTip(str, "You can find them with the command 'ls --showAOTInited=true -t=Object'. ");
+                printPercentage(str, prefix, "java.lang.Class instances", objectCount, percentFormat, greenFormat,
                         getFutureDouble(futureClassInstances), " of total objects cached");
-                printVerboseTip("You can find them with the command 'ls --instanceOf=java.lang.Class'. ");
-                printPercentage(prefix, "java.lang.String instances", objectCount, percentFormat, greenFormat,
+                printVerboseTip(str, "You can find them with the command 'ls --instanceOf=java.lang.Class'. ");
+                printPercentage(str, prefix, "java.lang.String instances", objectCount, percentFormat, greenFormat,
                         getFutureDouble(futureStringInstances), " of total objects cached");
-                printVerboseTip("You can find them with the command 'ls --instanceOf=java.lang.String'. ");
+                printVerboseTip(str, "You can find them with the command 'ls --instanceOf=java.lang.String'. ");
             }
         }
 
         Map<Integer, Long> trainingCompilationLevels = parent.getInformation().getCompiledTrainingLevelsForCachedMethods();
 
-        printSubSectionTitle("CompileTrainingData").println(parent.getTerminal());
+        str.append(subSectionTitle("CompileTrainingData"));
         var prefix = "    ";
-        printVerboseInfo("Information to compile methods to different levels/tiers of compilation.");
+        printVerboseInfo(str, "Information to compile methods to different levels/tiers of compilation.");
         for (Integer level : trainingCompilationLevels.keySet().stream().sorted().toList()) {
-            printPercentage(prefix, "Tier " + level, methodsSize, percentFormat,
+            printPercentage(str, prefix, "Tier " + level, methodsSize, percentFormat,
                     greenFormat, Double.valueOf(trainingCompilationLevels.get(level)), "");
         }
-        printVerboseInfo("The same method could store information to compile on more than one level. " +
+        printVerboseInfo(str, "The same method could store information to compile on more than one level. " +
                 "Percentages reflect the percentage of methods compiled to this level.");
-        printVerboseTip("You can find compilation levels of any method with the command " +
+        printVerboseTip(str, "You can find compilation levels of any method with the command " +
                 "'describe -t=Method -i=\"void com.example.Class.method(com.example.Argument, com.example.Argument2)\"'.");
 
 
         Double nmethods = getFutureDouble(futureNMethodCount);
-        printVerboseInfo("Summarized information of what is inside the Code Cache.");
-        printVerboseTip("This section is only available on newer versions of the JDK.");
+        printVerboseInfo(str, "Summarized information of what is inside the Code Cache.");
+        printVerboseTip(str, "This section is only available on newer versions of the JDK.");
         if (nmethods > 0) {
             Map<Integer, Integer> compilationLevels = new HashMap<>();
             getFutureElementStream(futureNMethod).forEach(e -> {
@@ -340,18 +336,23 @@ class InfoCommand extends BaseCommand {
                 compilationLevels.putIfAbsent(compilationLevel, 0);
                 compilationLevels.replace(compilationLevel, compilationLevels.get(compilationLevel) + 1);
             });
-            printSectionTitle("Code Cache").println(parent.getTerminal());
+            str.append(printSectionTitle("Code Cache"));
             prefix = "  ";
-            (new AttributedString(prefix + "> Adapters: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + getFutureLong(futureAdapter), greenFormat)).println(parent.getTerminal());
-            (new AttributedString(prefix + "> StubGenBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + getFutureLong(futureStubGenBlob), greenFormat)).println(parent.getTerminal());
-            (new AttributedString(prefix + "> SharedBlob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + getFutureLong(futureSharedBlob), greenFormat)).println(parent.getTerminal());
-            (new AttributedString(prefix + "> C1Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + getFutureLong(futureC1Blob), greenFormat)).println(parent.getTerminal());
-            (new AttributedString(prefix + "> C2Blob: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + getFutureLong(futureC2Blob), greenFormat)).println(parent.getTerminal());
+            str.append(new AttributedString(prefix + "> Adapters: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + getFutureLong(futureAdapter), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            str.append(new AttributedString(prefix + "> StubGenBlob: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + getFutureLong(futureStubGenBlob), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            str.append(new AttributedString(prefix + "> SharedBlob: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + getFutureLong(futureSharedBlob), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            str.append(new AttributedString(prefix + "> C1Blob: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + getFutureLong(futureC1Blob), greenFormat));
+            str.append(AttributedString.NEWLINE);
+            str.append(new AttributedString(prefix + "> C2Blob: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + getFutureLong(futureC2Blob), greenFormat));
+            str.append(AttributedString.NEWLINE);
 
             double methodsWithNMethods = parent.getInformation()
                     .getMethodsCount(true,  null, null, CommonParameters.ElementsToUse.cached);
@@ -367,34 +368,40 @@ class InfoCommand extends BaseCommand {
             params.setExcludePackageName(new String[] {"sun", "java", "jdk"});
             double methodsWithNMethodsUsed = parent.getInformation()
                     .getMethodsCount(params, null, null, true, playground);
-            printSubSectionTitle("Methods").println(parent.getTerminal());
-            printVerboseTip("You can explore more about methods with the command 'method'.");
-            printPercentage(prefix, "Methods without NMethods", methodsSize, percentFormat,
+            str.append(subSectionTitle("Methods"));
+            printVerboseTip(str, "You can explore more about methods with the command 'method'.");
+            printPercentage(str, prefix, "Methods without NMethods", methodsSize, percentFormat,
                     redFormat, methodsSize - methodsWithNMethods , " of total cached methods");
-            printVerboseInfo("These are methods that were hot enough during training to be compiled.");
-            printPercentage(prefix, "Methods with NMethods", methodsSize, percentFormat,
+            printVerboseInfo(str, "These are methods that were hot enough during training to be compiled.");
+            printPercentage(str, prefix, "Methods with NMethods", methodsSize, percentFormat,
                     greenFormat, methodsWithNMethods , " of total cached methods");
-            printVerboseInfo("These are methods that were not hot enough during training to be compiled but are cached anyway.");
-            printPercentage(prefix + "  ", "Used in production", methodsWithNMethodsNotFromJVM, percentFormat,
+            printVerboseInfo(str, "These are methods that were not hot enough during training to be compiled but are cached anyway.");
+            printPercentage(str, prefix + "  ", "Used in production", methodsWithNMethodsNotFromJVM, percentFormat,
                     greenFormat, methodsWithNMethodsUsed, " of total methods not from the JVM with nmethods");
-            printPercentage(prefix + "  ", "Not used in production", methodsWithNMethodsNotFromJVM, percentFormat,
+            printPercentage(str, prefix + "  ", "Not used in production", methodsWithNMethodsNotFromJVM, percentFormat,
                     redFormat,methodsWithNMethodsNotFromJVM - methodsWithNMethodsUsed , " of total methods not from the JVM with nmethods");
-            (new AttributedString(prefix + "Note that the usage information comes from JFR and may be missing methods called during production.",
-                    infoFormat)).println(parent.getTerminal());
-            (new AttributedString(prefix + "Note that the usage information comes from JFR and does not consider JDK classes and methods.",
-                    infoFormat)).println(parent.getTerminal());
+            str.append(new AttributedString(prefix + "Note that the usage information comes from JFR and may be missing methods called during production.",
+                    infoFormat));
+            str.append(AttributedString.NEWLINE);
+            str.append(new AttributedString(prefix + "Note that the usage information comes from JFR and does not consider JDK classes and methods.",
+                    infoFormat));
+            str.append(AttributedString.NEWLINE);
 
-            (new AttributedString(prefix + " > NMethods: ", AttributedStyle.DEFAULT)).println(parent.getTerminal());
-            printVerboseInfo("Compiled code stored on the cache");
+            str.append(new AttributedString(prefix + " > NMethods: ", AttributedStyle.DEFAULT));
+            str.append(AttributedString.NEWLINE);
+            printVerboseInfo(str, "Compiled code stored on the cache");
             prefix = "      ";
-            (new AttributedString(prefix + "Total: ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-            (new AttributedString("" + nmethods.intValue(), greenFormat)).println(parent.getTerminal());
+            str.append(new AttributedString(prefix + "Total: ", AttributedStyle.DEFAULT));
+            str.append(new AttributedString("" + nmethods.intValue(), greenFormat));
+            str.append(AttributedString.NEWLINE);
             for (Integer level : compilationLevels.keySet().stream().sorted().toList()) {
-                printPercentage(prefix, "Tier " + level, nmethods, percentFormat,
+                printPercentage(str, prefix, "Tier " + level, nmethods, percentFormat,
                         greenFormat, Double.valueOf(compilationLevels.get(level)), "");
             }
 
         }
+
+        return str.toAttributedString();
     }
 
     private static Stream<Element> getFutureElementStream(Future<Stream<Element>> future)  {
@@ -406,11 +413,17 @@ class InfoCommand extends BaseCommand {
     }
 
     private AttributedString printSectionTitle(String title) {
-        return (new AttributedString(title.toUpperCase(Locale.ROOT) + ":", blueFormat));
+        AttributedStringBuilder str = new AttributedStringBuilder();
+        str.append(new AttributedString(title.toUpperCase(Locale.ROOT) + ":", blueFormat));
+        str.append(AttributedString.NEWLINE);
+        return str.toAttributedString();
     }
 
-    private AttributedString printSubSectionTitle(String title) {
-        return (new AttributedString("  > " + title + ":", blueFormat));
+    private AttributedString subSectionTitle(String title) {
+        AttributedStringBuilder str = new AttributedStringBuilder();
+        str.append(new AttributedString("  > " + title + ":", blueFormat));
+        str.append(AttributedString.NEWLINE);
+        return str.toAttributedString();
     }
 
     private static double getFutureDouble(Future<Long> future) {
@@ -428,29 +441,32 @@ class InfoCommand extends BaseCommand {
         }
     }
 
-    private void printVerboseInfo(String info) {
+    private void printVerboseInfo(AttributedStringBuilder str, String info) {
         if (verbose) {
-            (new AttributedString("  ℹ\uFE0F   " + info, infoFormat)).println(parent.getTerminal());
+            str.append(new AttributedString("  ℹ\uFE0F   " + info, infoFormat));
         }
     }
 
-    private void printVerboseTip(String info) {
+    private void printVerboseTip(AttributedStringBuilder str, String info) {
         if (hints) {
-            (new AttributedString("  \uD83D\uDCA1  " + info, tipFormat)).println(parent.getTerminal());
+            str.append(new AttributedString("  \uD83D\uDCA1  " + info, tipFormat));
+            str.append(AttributedString.NEWLINE);
         }
     }
 
-    private void printPercentage(String prefix, String title, Double total, NumberFormat percentFormat,
-            AttributedStyle numStyle, Double partial, String explanation) {
-        (new AttributedString(prefix + " -> " + title + ": ", AttributedStyle.DEFAULT)).print(parent.getTerminal());
-        (new AttributedString(intFormat.format(partial), numStyle)).print(parent.getTerminal());
-        (new AttributedString(" (", AttributedStyle.DEFAULT)).print(parent.getTerminal());
+    private void printPercentage(AttributedStringBuilder str, String prefix, String title, Double total, NumberFormat percentFormat,
+                                 AttributedStyle numStyle, Double partial, String explanation) {
+        str.append(new AttributedString(prefix + " -> " + title + ": ", AttributedStyle.DEFAULT));
+        str.append(new AttributedString(intFormat.format(partial), numStyle));
+        str.append(new AttributedString(" (", AttributedStyle.DEFAULT));
         if (partial == 0) {
-            (new AttributedString(percentFormat.format(0), numStyle)).print(parent.getTerminal());}
-        else {
-            (new AttributedString(percentFormat.format(partial / total), numStyle)).print(parent.getTerminal());
+            str.append(new AttributedString(percentFormat.format(0), numStyle));
         }
-        (new AttributedString(explanation, AttributedStyle.DEFAULT)).print(parent.getTerminal());
-        (new AttributedString(")", AttributedStyle.DEFAULT)).println(parent.getTerminal());
+        else {
+            str.append(new AttributedString(percentFormat.format(partial / total), numStyle));
+        }
+        str.append(new AttributedString(explanation, AttributedStyle.DEFAULT));
+        str.append(new AttributedString(")", AttributedStyle.DEFAULT));
+        str.append(AttributedString.NEWLINE);
     }
 }

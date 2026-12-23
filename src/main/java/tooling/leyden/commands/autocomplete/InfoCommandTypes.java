@@ -7,7 +7,7 @@ import java.util.List;
 public class InfoCommandTypes implements Iterable<String> {
 
     public enum Types {
-        Configuration,
+       // Configuration,  //not used at this point
         Count,
         Summary
     }
