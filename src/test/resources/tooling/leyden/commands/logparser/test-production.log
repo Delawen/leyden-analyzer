@@ -1,0 +1,397 @@
+[info][class,load] jdk.internal.access.JavaLangInvokeAccess source: shared objects file
+[info][class,load] com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking source: shared objects file
+[info][class,load] jvm.performance.benchmarks.HelloWorld source: shared objects file
+[info][class,load] jvm.performance.benchmarks.HelloWorld$$Lambda/0x800000017 source: shared objects file
+[info][class,load           ] jdk.jfr.internal.dcmd.AbstractDCmd source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.dcmd.DCmdStart source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Output source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 221 (A2) 'jdk.internal.util.ArraysSupport.hashCodeOfUnsigned([BIII)I' AOT nmethod id: 0x0008c041: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 221 (A2) 'jdk.internal.util.ArraysSupport.hashCodeOfUnsigned([BIII)I': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.util.Output$LinePrinter source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 171 (AP4) 'jdk.internal.util.ArraysSupport.unsignedHashCode(I[BII)I' AOT nmethod id: 0x00088f19, has clinit barriers: preloading from AOT Code Cache
+[info][aot,codecache,nmethod] 171 (AP4) 'jdk.internal.util.ArraysSupport.unsignedHashCode(I[BII)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 320 (A2) 'jdk.internal.misc.Unsafe.pickPos(II)I' AOT nmethod id: 0x0009143c: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 320 (A2) 'jdk.internal.misc.Unsafe.pickPos(II)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 322 (A2) 'jdk.internal.misc.Unsafe.convEndian(ZS)S' AOT nmethod id: 0x00091336: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 322 (A2) 'jdk.internal.misc.Unsafe.convEndian(ZS)S': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 324 (A2) 'jdk.internal.misc.Unsafe.makeShort(BB)S' AOT nmethod id: 0x00091302: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 324 (A2) 'jdk.internal.misc.Unsafe.makeShort(BB)S': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 326 (A2) 'jdk.internal.misc.Unsafe.convEndian(ZI)I' AOT nmethod id: 0x0009122a: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 326 (A2) 'jdk.internal.misc.Unsafe.convEndian(ZI)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 329 (A2) 'jdk.internal.misc.Unsafe.makeInt(BBBB)I' AOT nmethod id: 0x000911bd: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 329 (A2) 'jdk.internal.misc.Unsafe.makeInt(BBBB)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 340 (A2) 'jdk.internal.misc.PreviewFeatures.isEnabled()Z' AOT nmethod id: 0x00085662: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 340 (A2) 'jdk.internal.misc.PreviewFeatures.isEnabled()Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 360 (A2) 'jdk.internal.util.ArraysSupport.newLength(III)I' AOT nmethod id: 0x000870e2: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 360 (A2) 'jdk.internal.util.ArraysSupport.newLength(III)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 366 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.contentHash()I' AOT nmethod id: 0x0006bf5f: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 366 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.contentHash()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 367 (A1) 'jdk.internal.util.WeakReferenceKey.hashCode()I' AOT nmethod id: 0x0008984b: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 367 (A1) 'jdk.internal.util.WeakReferenceKey.hashCode()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 368 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.hashCode()I' AOT nmethod id: 0x0006bbb2: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 368 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.hashCode()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 381 (A1) 'jdk.internal.constant.ClassOrInterfaceDescImpl.isClassOrInterface()Z' AOT nmethod id: 0x0004de6d: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 381 (A1) 'jdk.internal.constant.ClassOrInterfaceDescImpl.isClassOrInterface()Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 382 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry.hash1(II)I' AOT nmethod id: 0x0006ba9e: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 382 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry.hash1(II)I': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.LogTag source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 388 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry.hash2(III)I' AOT nmethod id: 0x0006bac4: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 388 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry.hash2(III)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 389 (A1) 'jdk.internal.classfile.impl.AbstractPoolEntry.hashCode()I' AOT nmethod id: 0x0006b908: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 389 (A1) 'jdk.internal.classfile.impl.AbstractPoolEntry.hashCode()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 391 (A2) 'jdk.internal.constant.MethodTypeDescImpl.parameterCount()I' AOT nmethod id: 0x0005b079: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 391 (A2) 'jdk.internal.constant.MethodTypeDescImpl.parameterCount()I': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.LogLevel source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 400 (A2) 'jdk.internal.util.DecimalDigits.uncheckedPutCharLatin1([BII)V' AOT nmethod id: 0x00057afc: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 400 (A2) 'jdk.internal.util.DecimalDigits.uncheckedPutCharLatin1([BII)V': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.Logger source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 408 (A2) 'jdk.internal.misc.Unsafe.bool2byte(Z)B' AOT nmethod id: 0x00090c12: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 408 (A2) 'jdk.internal.misc.Unsafe.bool2byte(Z)B': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 411 (A2) 'jdk.internal.util.DecimalDigits.stringSize(I)I' AOT nmethod id: 0x00057962: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 411 (A2) 'jdk.internal.util.DecimalDigits.stringSize(I)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 412 (A2) 'jdk.internal.util.DecimalDigits.uncheckedGetCharsLatin1(II[B)I' AOT nmethod id: 0x00057a47: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 412 (A2) 'jdk.internal.util.DecimalDigits.uncheckedGetCharsLatin1(II[B)I': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.JVMSupport source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 429 (A2) 'jdk.internal.misc.VM.isBooted()Z' AOT nmethod id: 0x0008a725: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 429 (A2) 'jdk.internal.misc.VM.isBooted()Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 437 (A2) 'jdk.internal.util.DecimalDigits.uncheckedPutPairLatin1([BII)V' AOT nmethod id: 0x00057aef: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 437 (A2) 'jdk.internal.util.DecimalDigits.uncheckedPutPairLatin1([BII)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 458 (A2) 'jdk.internal.vm.ContinuationSupport.isSupported()Z' AOT nmethod id: 0x00054ac7: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 458 (A2) 'jdk.internal.vm.ContinuationSupport.isSupported()Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 459 (A2) 'jdk.internal.vm.ContinuationSupport.pinIfSupported()V' AOT nmethod id: 0x00054ae1: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 459 (A2) 'jdk.internal.vm.ContinuationSupport.pinIfSupported()V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 460 (A2) 'jdk.internal.vm.ContinuationSupport.unpinIfSupported()V' AOT nmethod id: 0x00054aee: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 460 (A2) 'jdk.internal.vm.ContinuationSupport.unpinIfSupported()V': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.JVM source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.management.HiddenWait source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Options source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.dcmd.ArgumentParser source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.dcmd.Argument source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.jfc.JFC source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Utils source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 497 (A2) 'jdk.internal.util.StrongReferenceKey.hashCode()I' AOT nmethod id: 0x0006943c: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 497 (A2) 'jdk.internal.util.StrongReferenceKey.hashCode()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 513 (A1) 'jdk.internal.classfile.impl.SplitConstantPool.size()I' AOT nmethod id: 0x0006cfe3: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 513 (A1) 'jdk.internal.classfile.impl.SplitConstantPool.size()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 515 (A2) 'jdk.internal.classfile.impl.EntryMap.firstToken(I)I' AOT nmethod id: 0x00086587: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 515 (A2) 'jdk.internal.classfile.impl.EntryMap.firstToken(I)I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 516 (A2) 'jdk.internal.classfile.impl.EntryMap.put(II)V' AOT nmethod id: 0x00089759: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 516 (A2) 'jdk.internal.classfile.impl.EntryMap.put(II)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 520 (A1) 'jdk.internal.classfile.impl.AbstractPoolEntry$ClassEntryImpl.tag()I' AOT nmethod id: 0x0006c1ed: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 520 (A1) 'jdk.internal.classfile.impl.AbstractPoolEntry$ClassEntryImpl.tag()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 522 (A1) 'jdk.internal.classfile.impl.AbstractDirectBuilder.constantPool()Ljdk/internal/classfile/impl/SplitConstantPool;' AOT nmethod id: 0x0006e5ce: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 522 (A1) 'jdk.internal.classfile.impl.AbstractDirectBuilder.constantPool()Ljdk/internal/classfile/impl/SplitConstantPool;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 523 (A2) 'jdk.internal.classfile.impl.BufWriterImpl.reserveSpace(I)V' AOT nmethod id: 0x0006bdd6: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 523 (A2) 'jdk.internal.classfile.impl.BufWriterImpl.reserveSpace(I)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 524 (A1) 'jdk.internal.classfile.impl.BufWriterImpl.size()I' AOT nmethod id: 0x0006bcdb: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 524 (A1) 'jdk.internal.classfile.impl.BufWriterImpl.size()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 525 (A2) 'jdk.internal.classfile.impl.BufWriterImpl.writeU2(I)V' AOT nmethod id: 0x0006bd95: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 525 (A2) 'jdk.internal.classfile.impl.BufWriterImpl.writeU2(I)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 526 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.writeTo(Ljdk/internal/classfile/impl/BufWriterImpl;)V' AOT nmethod id: 0x0006bbfe: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 526 (A2) 'jdk.internal.classfile.impl.AbstractPoolEntry$Utf8EntryImpl.writeTo(Ljdk/internal/classfile/impl/BufWriterImpl;)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 528 (A1) 'jdk.internal.classfile.impl.RawBytecodeHelper.bci()I' AOT nmethod id: 0x0006e021: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 528 (A1) 'jdk.internal.classfile.impl.RawBytecodeHelper.bci()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 529 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.opcode()I' AOT nmethod id: 0x0006e098: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 529 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.opcode()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 530 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.isStoreIntoLocal(I)Z' AOT nmethod id: 0x0006e0bd: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 530 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.isStoreIntoLocal(I)Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 531 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.endBci()I' AOT nmethod id: 0x0006e1df: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 531 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.endBci()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 532 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.next()Z' AOT nmethod id: 0x0006df2a: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 532 (A2) 'jdk.internal.classfile.impl.RawBytecodeHelper.next()Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 533 (A2) 'jdk.internal.classfile.impl.SplitConstantPool.map()Ljdk/internal/classfile/impl/EntryMap;' AOT nmethod id: 0x0006cff0: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 533 (A2) 'jdk.internal.classfile.impl.SplitConstantPool.map()Ljdk/internal/classfile/impl/EntryMap;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 536 (A2) 'jdk.internal.classfile.impl.StackMapGenerator.processBlock(Ljdk/internal/classfile/impl/RawBytecodeHelper;)Z' AOT nmethod id: 0x000720a2: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 536 (A2) 'jdk.internal.classfile.impl.StackMapGenerator.processBlock(Ljdk/internal/classfile/impl/RawBytecodeHelper;)Z': Loaded nmethod from AOT Code Cache
+[info][class,load           ] sun.nio.fs.UnixSecureDirectoryStream$$Lambda/0x0000000003009800 source: sun.nio.fs.UnixSecureDirectoryStream
+[info][class,load           ] jdk.jfr.internal.jfc.JFC$KnownConfiguration source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 542 (A2) 'jdk.internal.ref.CleanerImpl$CleanableList.insert(Ljdk/internal/ref/PhantomCleanable;)V' AOT nmethod id: 0x00075e46: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 542 (A2) 'jdk.internal.ref.CleanerImpl$CleanableList.insert(Ljdk/internal/ref/PhantomCleanable;)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 543 (A2) 'jdk.internal.ref.PhantomCleanable.clean()V' AOT nmethod id: 0x000576d9: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 543 (A2) 'jdk.internal.ref.PhantomCleanable.clean()V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 544 (A2) 'jdk.internal.ref.CleanerImpl$CleanableList.remove(Ljdk/internal/ref/PhantomCleanable;)Z' AOT nmethod id: 0x00075eea: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 544 (A2) 'jdk.internal.ref.CleanerImpl$CleanableList.remove(Ljdk/internal/ref/PhantomCleanable;)Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 547 (A2) 'jdk.internal.ref.CleanerImpl$PhantomCleanableRef.performCleanup()V' AOT nmethod id: 0x000576cc: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 547 (A2) 'jdk.internal.ref.CleanerImpl$PhantomCleanableRef.performCleanup()V': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.jfc.JFCParser source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.jfc.JFCParserHandler source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.PrivateAccess source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.EventSettings source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.SecuritySupport source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Event source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.EventSettings$InternalAccess source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Configuration source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.OldObjectSample source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.FlightRecorder source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.PlatformRecorder source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Repository source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 716 (A1) 'jdk.internal.jimage.BasicImageReader.getStrings()Ljdk/internal/jimage/ImageStringsReader;' AOT nmethod id: 0x000665e0: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 716 (A1) 'jdk.internal.jimage.BasicImageReader.getStrings()Ljdk/internal/jimage/ImageStringsReader;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 720 (A2) 'jdk.internal.jimage.ImageReader$SharedImageReader.ensureCached(Ljdk/internal/jimage/ImageReader$Node;)Ljdk/internal/jimage/ImageReader$Node;' AOT nmethod id: 0x0008fb92: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 720 (A2) 'jdk.internal.jimage.ImageReader$SharedImageReader.ensureCached(Ljdk/internal/jimage/ImageReader$Node;)Ljdk/internal/jimage/ImageReader$Node;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 726 (A2) 'jdk.internal.jimage.ImageLocation.getAttribute(I)J' AOT nmethod id: 0x0007cd83: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 726 (A2) 'jdk.internal.jimage.ImageLocation.getAttribute(I)J': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 727 (A1) 'jdk.internal.jimage.ImageLocation.getStrings()Ljdk/internal/jimage/ImageStrings;' AOT nmethod id: 0x0007ce05: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 727 (A1) 'jdk.internal.jimage.ImageLocation.getStrings()Ljdk/internal/jimage/ImageStrings;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 730 (A2) 'jdk.internal.jimage.ImageLocation.<init>([JLjdk/internal/jimage/ImageStrings;)V' AOT nmethod id: 0x0007ce6a: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 730 (A2) 'jdk.internal.jimage.ImageLocation.<init>([JLjdk/internal/jimage/ImageStrings;)V': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 731 (A2) 'jdk.internal.jimage.BasicImageReader.getAttributes(I)[J' AOT nmethod id: 0x000667ea: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 731 (A2) 'jdk.internal.jimage.BasicImageReader.getAttributes(I)[J': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 732 (A2) 'jdk.internal.jimage.BasicImageReader.getLocation(I)Ljdk/internal/jimage/ImageLocation;' AOT nmethod id: 0x000668ed: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 732 (A2) 'jdk.internal.jimage.BasicImageReader.getLocation(I)Ljdk/internal/jimage/ImageLocation;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 733 (A2) 'jdk.internal.jimage.ImageLocation.readFrom(Ljdk/internal/jimage/BasicImageReader;I)Ljdk/internal/jimage/ImageLocation;' AOT nmethod id: 0x0007ced2: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 733 (A2) 'jdk.internal.jimage.ImageLocation.readFrom(Ljdk/internal/jimage/BasicImageReader;I)Ljdk/internal/jimage/ImageLocation;': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 734 (A2) 'jdk.internal.jimage.ImageLocation.getFlags()I' AOT nmethod id: 0x0007cdaa: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 734 (A2) 'jdk.internal.jimage.ImageLocation.getFlags()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 735 (A2) 'jdk.internal.jimage.ImageLocation.isPreviewOnly(I)Z' AOT nmethod id: 0x0007ceb8: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 735 (A2) 'jdk.internal.jimage.ImageLocation.isPreviewOnly(I)Z': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 738 (A2) 'jdk.internal.jimage.ImageLocation.getModuleOffset()I' AOT nmethod id: 0x0007ce1f: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 738 (A2) 'jdk.internal.jimage.ImageLocation.getModuleOffset()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 740 (A2) 'jdk.internal.jimage.ImageLocation.getParentOffset()I' AOT nmethod id: 0x0007ce2c: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 740 (A2) 'jdk.internal.jimage.ImageLocation.getParentOffset()I': Loaded nmethod from AOT Code Cache
+[info][aot,codecache,nmethod] 742 (A2) 'jdk.internal.jimage.ImageLocation.getExtensionOffset()I' AOT nmethod id: 0x0007cdde: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 742 (A2) 'jdk.internal.jimage.ImageLocation.getExtensionOffset()I': Loaded nmethod from AOT Code Cache
+[info][class,load           ] jdk.jfr.internal.util.ValueFormatter source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.event.EventWriter source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.StringPool source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.JVMUpcalls source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.JDKEvents source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.AbstractJDKEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ActiveSettingEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.ClassInspector source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.SettingDefinition source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Bytecode source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Registered source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Name source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Enabled source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.RemoveFields source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Throttle source: jrt:/jdk.jfr
+[info][class,load           ] jdk.internal.classfile.impl.ClassFileImpl$$Lambda/0x000000000306b400 source: jdk.internal.classfile.impl.ClassFileImpl
+[info][class,load           ] jdk.jfr.internal.MirrorEvents source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MirrorEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.DeserializationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.FileForceEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.FileReadEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.FileWriteEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ProcessStartEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.SecurityPropertyModificationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.SecurityProviderServiceEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.SerializationMisdeclarationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.SocketReadEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.SocketWriteEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ThreadSleepEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.TLSHandshakeEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.VirtualThreadStartEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.VirtualThreadEndEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.VirtualThreadSubmitFailedEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.X509CertificateEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.X509ValidationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ErrorThrownEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ExceptionStatisticsEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ExceptionThrownEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.FinalFieldMutationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.ImplicitFields source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Bytecode$FieldDesc source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy0 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy1 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy2 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.MetadataDefinition source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy3 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.StackTrace source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy4 source: __dynamic_proxy__
+[info][class,load           ] com.sun.proxy.jdk.proxy1.$Proxy5 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.event.EventConfiguration source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Bytecode$MethodDesc source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.SettingControl source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Type source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.AnnotationConstruct source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000304a000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.internal.classfile.impl.TransformImpl$$Lambda/0x000000000304bc00 source: jdk.internal.classfile.impl.TransformImpl
+[info][class,load           ] jdk.internal.classfile.impl.TransformImpl$$Lambda/0x000000000304c800 source: jdk.internal.classfile.impl.TransformImpl
+[info][class,load           ] jdk.internal.classfile.impl.TransformImpl$$Lambda/0x000000000304cc00 source: jdk.internal.classfile.impl.TransformImpl
+[info][class,load           ] jdk.internal.classfile.impl.TransformImpl$$Lambda/0x000000000304d000 source: jdk.internal.classfile.impl.TransformImpl
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000304e000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000304e800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.internal.classfile.impl.TransformImpl$MethodCodeTransform$$Lambda/0x0000000003044000 source: jdk.internal.classfile.impl.TransformImpl
+[info][class,load           ] jdk.internal.classfile.impl.CodeImpl$$Lambda/0x0000000003086c00 source: jdk.internal.classfile.impl.CodeImpl
+[info][class,load           ] jdk.internal.classfile.impl.CodeImpl$$Lambda/0x0000000003087800 source: jdk.internal.classfile.impl.CodeImpl
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000308a000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000308a800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000308d400 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000308d800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventWriterMethod source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003091400 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003091800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003093000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003093400 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003093800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003093c00 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003094000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.events.ActiveRecordingEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Category source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy6 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.Label source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy7 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy8 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.Description source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy9 source: __dynamic_proxy__
+[info][class,load           ] com.sun.proxy.jdk.proxy1.$Proxy10 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x0000000003098c00 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000309b400 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.proxy1.$Proxy11 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000309cc00 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000309d800 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000309dc00 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.events.StackFilter source: jrt:/jdk.jfr
+[info][class,load           ] com.sun.proxy.jdk.proxy1.$Proxy12 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x000000000309f000 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.internal.EventInstrumentation$$Lambda/0x00000000030a6c00 source: jdk.jfr.internal.EventInstrumentation
+[info][class,load           ] jdk.jfr.events.AbstractPeriodicEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.AbstractBufferStatisticsEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.DirectBufferStatisticsEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.InitialSecurityPropertyEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.MethodTraceEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.MethodTimingEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ab400 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ab800 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030abc00 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ac000 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ac400 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ac800 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030acc00 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ad000 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.JDKEvents$$Lambda/0x00000000030ad400 source: jdk.jfr.internal.JDKEvents
+[info][class,load           ] jdk.jfr.internal.MetadataRepository source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.SettingsManager source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.TypeLibrary source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.AnnotationElement source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Threshold source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Period source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy13 source: __dynamic_proxy__
+[info][class,load           ] sun.reflect.annotation.AnnotationParser$$Lambda/0x00000000030b0400 source: sun.reflect.annotation.AnnotationParser
+[info][class,load           ] jdk.proxy1.$Proxy14 source: __dynamic_proxy__
+[info][class,load           ] jdk.internal.loader.BootLoader$PackageHelper$$Lambda/0x00000000030b1000 source: jdk.internal.loader.BootLoader
+[info][class,load           ] jdk.jfr.ValueDescriptor source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy15 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.Timespan source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.ContentType source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy16 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.Timestamp source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataLoader source: jrt:/jdk.jfr
+[info][class,load           ] jdk.internal.module.SystemModuleFinders$SystemModuleReader$$Lambda/0x00000000030b3400 source: jdk.internal.module.SystemModuleFinders
+[info][class,load           ] jdk.jfr.Relational source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.TransitionTo source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.TransitionFrom source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Experimental source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Unsigned source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataLoader$TypeElement source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataLoader$FieldElement source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.PlatformEventType source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.TimespanRate source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.Rate source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.TimespanUnit source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.PeriodicEvents source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.TaskRepository source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.BatchManager source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.PeriodicTask source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.FlushTask source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.LookupKey source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Cutoff source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Level source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.DataAmount source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.MemoryAddress source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Percentage source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Frequency source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030a6000 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030b9c00 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030aac00 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.jfr.EventType source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.EventControl source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.BooleanSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.EnabledSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.BooleanFlag source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy17 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.settings.ThresholdSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy18 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.settings.StackTraceSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.PeriodSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.CutoffSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.ThrottleSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.LevelSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.FilterSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.MethodSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.SettingDescriptor source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.Control source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.EventControl$NamedControl source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.tracing.Modification source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.EventTask source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.JVMEventTask source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.Throttler source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.ThrottlerParameters source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.ThrottlerWindow source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.settings.CPUThrottleSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030bdc00 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030be000 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.proxy1.$Proxy19 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy20 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.AnnotationConstruct$AnnotationInvocationHandler source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.CertificateId source: jrt:/jdk.jfr
+[info][class,load           ] com.sun.proxy.jdk.proxy1.$Proxy21 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy22 source: __dynamic_proxy__
+[info][class,load           ] jdk.proxy1.$Proxy23 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.Contextual source: jrt:/jdk.jfr
+[info][class,load           ] jdk.proxy1.$Proxy24 source: __dynamic_proxy__
+[info][class,load           ] jdk.jfr.internal.MetadataRepository$$Lambda/0x00000000030e1c00 source: jdk.jfr.internal.MetadataRepository
+[info][class,load           ] jdk.jfr.internal.periodic.JavaEventTask source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ContainerConfigurationEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ContainerCPUUsageEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ContainerCPUThrottlingEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ContainerMemoryUsageEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.events.ContainerIOUsageEvent source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.PlatformRecorder$$Lambda/0x00000000030eac00 source: jdk.jfr.internal.PlatformRecorder
+[info][class,load           ] jdk.jfr.internal.ShutdownHook source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.ShutdownHook$ExceptionHandler source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.Recording source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.PlatformRecording source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.RecordingState source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.BatchManager$$Lambda/0x00000000030ef000 source: jdk.jfr.internal.periodic.BatchManager
+[info][class,load           ] jdk.jfr.internal.WriteablePath source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.Batch source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.BatchManager$$Lambda/0x00000000030f0400 source: jdk.jfr.internal.periodic.BatchManager
+[info][class,load           ] jdk.jfr.internal.management.ChunkFilename source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.RepositoryChunk source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.RepositoryChunk$1 source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.consumer.EventLog source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.TypeLibrary$$Lambda/0x00000000030f1c00 source: jdk.jfr.internal.TypeLibrary
+[info][class,load           ] jdk.jfr.internal.MetadataDescriptor source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataWriter source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataDescriptor$Element source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.MetadataWriter$$Lambda/0x00000000030f4800 source: jdk.jfr.internal.MetadataWriter
+[info][class,load           ] jdk.jfr.internal.MetadataDescriptor$Attribute source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.consumer.StringParser$Encoding source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.consumer.RepositoryFiles source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.SettingsManager$InternalSetting source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.ValueParser source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.periodic.PeriodicType source: jrt:/jdk.jfr
+[info][aot,codecache,nmethod] 1972 (A4) 'jvm.performance.benchmarks.HelloWorld.conditional_dead_loop()I' AOT nmethod id: 0x0007a71b: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 1973 (A2) 'jdk.internal.util.random.RandomSupport.checkRange(II)V' AOT nmethod id: 0x0007aaee: loading from AOT Code Cache
+[info][aot,codecache,nmethod] Missing entry for 'jdk.internal.util.random.RandomSupport.checkRange(II)V' (comp_level 2, id: 0x0007aaee)
+[info][aot,codecache,nmethod] 2005 (A2) 'jdk.internal.vm.StackableScope.<init>(Z)V' AOT nmethod id: 0x0004f7fd: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2008 (A2) 'jdk.internal.vm.ThreadContainer.<init>(Z)V' AOT nmethod id: 0x0004f8f8: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2019 (A2) 'jdk.internal.vm.ThreadContainers.root()Ljdk/internal/vm/ThreadContainer;' AOT nmethod id: 0x000514ea: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2042 (A4) 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.isValidPlacement([[BIII)Z' AOT nmethod id: 0x0008f1fe: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2023 (A2) 'jdk.internal.vm.ThreadContainers.expungeStaleEntries()V' AOT nmethod id: 0x00051504: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2043 (A4) 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.backtrack([[BIII)Z' AOT nmethod id: 0x0008f1ad: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2044 (A2) 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.placeNQueens(II)[[B' AOT nmethod id: 0x0008aedc: loading from AOT Code Cache
+[info][aot,codecache,nmethod] 2067 (A2) 'jvm.performance.benchmarks.HelloWorld.nqueens()[[B' AOT nmethod id: 0x0007a728: loading from AOT Code Cache
+[info][aot,codecache,nmethod] Missing entry for 'jdk.internal.vm.ThreadContainer.<init>(Z)V' (comp_level 2, id: 0x0004f8f8)
+[info][aot,codecache,nmethod] Missing entry for 'jdk.internal.vm.StackableScope.<init>(Z)V' (comp_level 2, id: 0x0004f7fd)
+[info][aot,codecache,nmethod] Missing entry for 'jdk.internal.vm.ThreadContainers.root()Ljdk/internal/vm/ThreadContainer;' (comp_level 2, id: 0x000514ea)
+[info][aot,codecache,nmethod] Missing entry for 'jdk.internal.vm.ThreadContainers.expungeStaleEntries()V' (comp_level 2, id: 0x00051504)
+[info][aot,codecache,nmethod] Missing entry for 'jvm.performance.benchmarks.HelloWorld.nqueens()[[B' (comp_level 2, id: 0x0007a728)
+[info][aot,codecache,nmethod] Missing entry for 'com.ionutbalosin.jvm.performance.benchmarks.miscellaneous.nqueens.backtracking.NQueensBacktracking.placeNQueens(II)[[B' (comp_level 2, id: 0x0008aedc)
+[info][class,load           ] jdk.jfr.internal.test.WhiteBox source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.FilePurger source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.ChunksChannel source: jrt:/jdk.jfr
+[info][class,load           ] jdk.jfr.internal.util.DirectoryCleaner source: jrt:/jdk.jfr

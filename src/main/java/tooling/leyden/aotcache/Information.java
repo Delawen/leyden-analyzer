@@ -12,6 +12,7 @@ import io.quarkus.arc.Arc;
 
 import io.quarkus.arc.Unremovable;
 import jakarta.inject.Singleton;
+import jakarta.persistence.TypedQuery;
 import org.jspecify.annotations.NonNull;
 import tooling.leyden.commands.CommonParameters;
 
@@ -472,16 +473,12 @@ public class Information {
 
     public Map<String, Long> getDetailedCount(Playground playground) {
         var res = new HashMap<String, Long>();
-        var list = elementRepository().getEntityManager()
+        TypedQuery<Object[]> query = elementRepository().getEntityManager()
                 .createQuery("SELECT e.type, Count(*) as count FROM Element e "
                         + " WHERE playground = :playground "
-                        + "GROUP BY type")
-                .setParameter("playground", playground)
-                .getResultList();
-        for (Object o : list) {
-            var data = (Object[]) o;
-            res.put((String) data[0], (Long) data[1]);
-        }
+                        + "GROUP BY type", Object[].class)
+                .setParameter("playground", playground);
+        query.getResultStream().forEach(data -> res.put((String) data[0], (Long) data[1]));
         return res;
     }
 
